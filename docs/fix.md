@@ -164,11 +164,11 @@ If A is logged in and B logs in with no earlier assessment, A's answers stay and
 
 ### 17. Server accepts empty or junk assessments (P0)
 `{}` is saved, and its PDF would read "Low likelihood".
-- [ ] Validate every answer against the allowed values; reject incomplete sets
-- [ ] Compute derived fields and scores on the server, not from client booleans
+- [x] Validate every answer against the allowed values; reject incomplete sets
+- [x] Compute derived fields and scores on the server, not from client booleans
 
 ### 18. Weak login protection on the server (P0)
-- [ ] Shared (not in-memory) rate limiting plus a per-account limit; the current per-IP limit will not hold across Vercel instances
+- [x] Shared (not in-memory) rate limiting plus a per-account limit; the current per-IP limit will not hold across Vercel instances
 - [ ] Decide how to handle signup revealing whether a number is registered (409)
 
 ### 19. `Home` wipes `latestAssessment` from the session (P1)
@@ -178,18 +178,18 @@ If A is logged in and B logs in with no earlier assessment, A's answers stay and
 - [x] `Home` reads `evaluation_results` and `completed_at`; the backend sends neither
 
 ### 21. PDF content (P1)
-- [ ] Include the medication caveat
-- [ ] Print readable, translated questions and answers instead of raw keys
+- [x] Include the medication caveat
+- [x] Print readable, translated questions and answers instead of raw keys
 
 ### 22. Database setup on Vercel (P1)
-- [ ] `api/index.js` never creates the tables: add a migration step
+- [x] `api/index.js` never creates the tables: add a migration step
 
 ### 23. Database TLS verification is off (P1)
-- [ ] Remove `rejectUnauthorized: false`; supply the provider's CA if needed
+- [x] Remove `rejectUnauthorized: false`; supply the provider's CA if needed
 
 ### 24. API responses (P1)
-- [ ] `Cache-Control: no-store` on health data and PDFs
-- [ ] Malformed JSON should return 400, without the parser's message; do not echo internal errors
+- [x] `Cache-Control: no-store` on health data and PDFs
+- [x] Malformed JSON should return 400, without the parser's message; do not echo internal errors
 
 ### 25. POST requests are retried (P1)
 - [x] Retry only safe requests, or add idempotency keys (risk: duplicate assessments, false "account exists")
@@ -216,7 +216,7 @@ If A is logged in and B logs in with no earlier assessment, A's answers stay and
 
 ## Next.js conversion
 - [x] Frontend on Next.js (App Router, TypeScript; `strict` still off)
-- [ ] Express routes become route handlers
+- [x] Express routes become route handlers
 - [ ] Turn on TypeScript `strict`
 - [ ] Token in an httpOnly, Secure, SameSite cookie (resolves item 4)
 - [ ] Apply the fixes above during the move

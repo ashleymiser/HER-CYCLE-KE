@@ -133,3 +133,6 @@ Vite + React Router replaced by the Next.js App Router. Pages moved to `src/view
 
 ## Change 5: Session and result bugs (items 15, 16, 19, 20, 25)
 Answers reset when the user changes; the latest assessment is kept and updated after saving; the PDF sheet appears only after a save; POSTs are not retried; the previous-screening card now shows.
+
+## Change 6: Backend moved into Next.js (items 17, 18, 21-24)
+The Express API is now route handlers in `src/app/api/`, with shared code in `src/server/`. Same request and response shapes. Answers are validated and derived on the server using `utils/scoring.ts`, so there is one copy of the scoring. Rate limits are stored in the database (per IP and per phone). TLS certificates are verified. Run `npm run db:migrate` to create tables. CORS is no longer needed.

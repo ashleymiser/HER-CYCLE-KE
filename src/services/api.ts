@@ -1,4 +1,4 @@
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api';
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || '/api';
 
 // Error thrown for every failed API call. Callers should branch on `status`
 // (HTTP status code) or `isNetworkError`, never on the message text.
