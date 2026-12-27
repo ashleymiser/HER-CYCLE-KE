@@ -29,14 +29,29 @@ Real answer keys are `cycleLength`, `periodsLast12`, `gone3mo`, `acne`, `excessH
 - [x] Map `hasFamilyHistoryPcos` from `familyHistory === 'yes'`
 - [x] Map `hasMetabolicDisorder` from real fields (`weightChange`, `skinPatches`, `priorHormone`), once the meaning is agreed *(provisional: `weightChange` or `skinPatches` = yes; needs confirming)*
 - [x] Also send the computed `tier`, `c1`, `c2`, `c3` so the server doesn't have to re-derive them differently *(sent as `riskTier`, `criteria`, `flagCount`, `onMedication`; backend must accept them)*
-- [ ] **TODO (blocked, no backend info yet):** Confirm the backend's PDF uses the same scoring logic as `scoring.js` (no drift between on-screen tier and PDF tier)
-- [ ] **TODO (blocked, no backend info yet):** Confirm the backend accepts the new fields (`riskTier`, `criteria`, `flagCount`, `onMedication`) and doesn't reject unknown fields
-- [ ] **TODO (blocked, no backend info yet):** Rename `hasMetabolicDisorder` to a screening-appropriate name (e.g. `hasMetabolicSigns`) once the backend schema is known. The current name reads like a diagnosis, which conflicts with the screening-only principle
+- [x] Confirm the backend's PDF uses the same scoring logic as `scoring.js` *(same tier on all 11,520 combinations tested; the logic is duplicated, and both copies share item 13/14 flaws)*
+- [x] Confirm the backend accepts the new fields *(not rejected, but silently ignored and not stored)*
+- [ ] Rename `hasMetabolicDisorder` to a screening-appropriate name (e.g. `hasMetabolicSigns`). The current name reads like a diagnosis. No longer blocked: the column is `has_metabolic_disorder` in `schema.sql`
 - [ ] **NOTE:** `hasAcne` counts *mild* acne, but the C2 criterion in `scoring.js` only counts *moderate or severe*. This matches the previous scoring behaviour. It is a clinical judgement, so raise it in the item 7 review
 
 ### 3. Authentication is name + phone only (P0)
 Anyone who knows a girl's name and number can log in and read her health data. Users are minors.
-- [ ] Choose a scheme: SMS OTP (suits Kenya, no password to remember), or PIN/password
+
+**Decision (Dec 2026): PIN, not SMS OTP.**
+
+- [ ] Phone + PIN login (proposed: 6 digits); reject obvious PINs such as `123456`
+- [ ] Store only a salted slow hash (argon2 or bcrypt), never the PIN
+- [ ] Lock or delay per account after repeated failures (see item 18)
+
+**Interim handling (decided Dec 2026): starting with test data.**
+
+- [ ] Existing accounts without a PIN: show an error toast asking the user to contact us; do not let them set a PIN from the app
+- [ ] Forgotten PIN: same route (contact us, we send instructions)
+- [ ] Add the contact detail shown in the toast (**needed**), in English and Kiswahili
+- [ ] **TODO (later):** self-service recovery for real users, covering existing accounts and forgotten PINs, with identity verification so name + phone alone is not enough
+- [ ] **TODO (before real users):** write the steps we follow to verify someone who contacts us, including guardian involvement for minors
+- [ ] Note: the saved-profiles list currently gives one-tap login to earlier users of a shared device
+- [x] Choose a scheme: SMS OTP or PIN/password *(PIN)*
 - [ ] Rate-limit login attempts server-side
 - [ ] Remove the `autoComplete="new-password"` hacks on non-password fields in `Login.jsx`
 - [ ] Review the `hercycle_saved_profiles` suggestion list: it stores names and phone numbers in `localStorage`, which is a privacy risk on shared or family devices
@@ -44,6 +59,7 @@ Anyone who knows a girl's name and number can log in and read her health data. U
 - [ ] Decide on parental-consent handling for under-18 users (legal and ethical review)
 
 ### 4. Token storage in `localStorage` (P1)
+- Note: saved answers are already cleared on logout by `AssessmentContext`; `hercycle_saved_profiles` is not cleared
 - [ ] Evaluate httpOnly, Secure, SameSite cookies instead of `localStorage` for the token
 - [ ] If staying with `localStorage`: add a Content-Security-Policy header in `vercel.json`, set short token expiry, and add refresh logic
 - [ ] Stop caching the full user and `latestAssessment` (health data) in `localStorage` longer than needed
@@ -117,14 +133,98 @@ Changes made are documented in [MyChanges.md, Change 3](./MyChanges.md#change-3-
 - [x] `Login.jsx` catches *every* error (including network failures and 5xx) and shows "Invalid credentials". Use `err.status` / `err.isNetworkError` to show an accurate message *(done via `authErrorKey`; an existing session is only dropped when credentials are rejected)*
 - [x] `Login.jsx` and `Signup.jsx` show `err.message` straight from the API layer, so network errors appear in English only. Route these messages through i18n (item 8) *(done: new `authErrors.*` strings in English and Kiswahili)*
 
-- [ ] **TODO (blocked, no backend info yet):** confirm which HTTP statuses the backend returns for bad credentials (assumed 400/401/403/404), duplicate registration (assumed 409) and rate limiting (assumed 429). `authErrorKey` in `src/utils/authErrors.js` depends on these
+- [x] Confirm backend HTTP statuses *(401 bad credentials, 409 duplicate, 429 rate limit, 400 invalid input)*
 - [ ] **NOTE:** other 4xx responses on register show a generic translated message, so the server's own English validation text is no longer shown. Revisit once the backend's error format is known
 
 ---
 
+## From the full audit (frontend and backend)
+
+### 13. Scoring does not follow adolescent guidance (P0)
+The 2023 international guideline requires **both** irregular cycles and hyperandrogenism for adolescents, and advises against ultrasound within 8 years of menarche.
+Source: <https://orca.cardiff.ac.uk/175777/1/s12916-025-03901-w.pdf>
+- [ ] Stop counting ultrasound (`toldPCO`) as a criterion; today a user can be "Higher likelihood" with no androgen signs
+- [ ] Decide on an "at risk" result when only one of the two features is present
+- [ ] Revise the "Rotterdam" wording in the app, PDF and both languages
+- [ ] Clinician sign-off (see item 7)
+
+### 14. Irregular cycles under-detected 1-3 years after menarche (P0)
+Guideline: under 21 or over 45 days is irregular.
+- [ ] Count "1-3" / "4-7" periods a year and "varies" appropriately (clinician to confirm the mapping)
+- [ ] Add an answer for someone who has not started her periods
+
+### 15. Doctor PDF can be out of date (P0)
+`SummarySheet` fetches the PDF on page load, before the new answers are saved, and reuses that copy.
+- [ ] Generate or fetch only after a confirmed save; drop the cached copy when answers change
+- [ ] Block or clearly warn on download when saving failed
+
+### 16. Answers can cross accounts (P0)
+If A is logged in and B logs in with no earlier assessment, A's answers stay and are saved to B's account.
+- [ ] Clear answers whenever the user id changes
+
+### 17. Server accepts empty or junk assessments (P0)
+`{}` is saved, and its PDF would read "Low likelihood".
+- [ ] Validate every answer against the allowed values; reject incomplete sets
+- [ ] Compute derived fields and scores on the server, not from client booleans
+
+### 18. Weak login protection on the server (P0)
+- [ ] Shared (not in-memory) rate limiting plus a per-account limit; the current per-IP limit will not hold across Vercel instances
+- [ ] Decide how to handle signup revealing whether a number is registered (409)
+
+### 19. `Home` wipes `latestAssessment` from the session (P1)
+- [ ] Keep it when refreshing the user, and update it after each save; stale values can show "saved" wrongly
+
+### 20. "Previous Screening" card never appears (P1)
+- [ ] `Home` reads `evaluation_results` and `completed_at`; the backend sends neither
+
+### 21. PDF content (P1)
+- [ ] Include the medication caveat
+- [ ] Print readable, translated questions and answers instead of raw keys
+
+### 22. Database setup on Vercel (P1)
+- [ ] `api/index.js` never creates the tables: add a migration step
+
+### 23. Database TLS verification is off (P1)
+- [ ] Remove `rejectUnauthorized: false`; supply the provider's CA if needed
+
+### 24. API responses (P1)
+- [ ] `Cache-Control: no-store` on health data and PDFs
+- [ ] Malformed JSON should return 400, without the parser's message; do not echo internal errors
+
+### 25. POST requests are retried (P1)
+- [ ] Retry only safe requests, or add idempotency keys (risk: duplicate assessments, false "account exists")
+
+### 26. Privacy and data rights (P0 before launch)
+- [ ] Privacy notice, consent record (including guardian consent) and account deletion
+- [ ] Check duties under Kenya's Data Protection Act for minors' health data
+
+### 27. Vulnerable dependencies (P1)
+`npm audit`: 5 in the frontend (1 critical, 3 high, 1 moderate); 0 in the backend.
+- [ ] Update Vite and React Router; remove `jspdf` (item 6), which should also drop `dompurify`
+
+### 28. Copy, naming and cleanup (P2)
+- [ ] Landing page advertises pharmacy discounts and guardian features that do not exist
+- [ ] Source the 9.8% figure (the adolescent guideline paper gives about 8%)
+- [ ] `Home` shows "PCOS"; the rest says PMOS
+- [ ] Broken font `preconnect` in `index.html`; `<html lang>` does not follow the chosen language
+- [ ] Hard-coded strings in `Home`, `SummarySheet` and `LanguageSelect` (extends item 8)
+- [ ] Backend: empty README, no lockfile
+- [ ] Root `fix.md` deletion is uncommitted
+- [ ] 5 lint warnings
+
+---
+
+## Next.js conversion
+- [ ] One Next.js app (App Router, TypeScript); Express routes become route handlers
+- [ ] Token in an httpOnly, Secure, SameSite cookie (resolves item 4)
+- [ ] Apply the fixes above during the move
+
+---
+
 ## Suggested order of work
-1. ~~Item 2 (payload mismatch)~~ done
-2. ~~Item 5 (fragile logic)~~ and ~~item 12~~ done
-3. Item 3 and 4 (auth and token handling): needs a decision on OTP vs PIN first
-4. Item 7 (clinical review): start early, since it depends on other people
-5. Items 1, 6, 8, 9, then 10 and 11
+1. Items 2, 5 and 12: done
+2. Start the clinical review now (items 7, 13, 14), since it depends on other people
+3. Next.js conversion with PIN auth and server validation (items 3, 4, 16-18, 22-25)
+4. Result, PDF and session bugs (items 15, 19-21)
+5. Privacy (item 26) and dependencies (item 27) before launch
+6. Items 1, 6, 8-11 and 28
