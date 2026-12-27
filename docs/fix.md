@@ -155,12 +155,12 @@ Guideline: under 21 or over 45 days is irregular.
 
 ### 15. Doctor PDF can be out of date (P0)
 `SummarySheet` fetches the PDF on page load, before the new answers are saved, and reuses that copy.
-- [ ] Generate or fetch only after a confirmed save; drop the cached copy when answers change
-- [ ] Block or clearly warn on download when saving failed
+- [x] Generate or fetch only after a confirmed save; drop the cached copy when answers change
+- [x] Block or clearly warn on download when saving failed *(sheet is hidden until saved)*
 
 ### 16. Answers can cross accounts (P0)
 If A is logged in and B logs in with no earlier assessment, A's answers stay and are saved to B's account.
-- [ ] Clear answers whenever the user id changes
+- [x] Clear answers whenever the user id changes
 
 ### 17. Server accepts empty or junk assessments (P0)
 `{}` is saved, and its PDF would read "Low likelihood".
@@ -172,10 +172,10 @@ If A is logged in and B logs in with no earlier assessment, A's answers stay and
 - [ ] Decide how to handle signup revealing whether a number is registered (409)
 
 ### 19. `Home` wipes `latestAssessment` from the session (P1)
-- [ ] Keep it when refreshing the user, and update it after each save; stale values can show "saved" wrongly
+- [x] Keep it when refreshing the user, and update it after each save; stale values can show "saved" wrongly
 
 ### 20. "Previous Screening" card never appears (P1)
-- [ ] `Home` reads `evaluation_results` and `completed_at`; the backend sends neither
+- [x] `Home` reads `evaluation_results` and `completed_at`; the backend sends neither
 
 ### 21. PDF content (P1)
 - [ ] Include the medication caveat
@@ -192,7 +192,7 @@ If A is logged in and B logs in with no earlier assessment, A's answers stay and
 - [ ] Malformed JSON should return 400, without the parser's message; do not echo internal errors
 
 ### 25. POST requests are retried (P1)
-- [ ] Retry only safe requests, or add idempotency keys (risk: duplicate assessments, false "account exists")
+- [x] Retry only safe requests, or add idempotency keys (risk: duplicate assessments, false "account exists")
 
 ### 26. Privacy and data rights (P0 before launch)
 - [ ] Privacy notice, consent record (including guardian consent) and account deletion
@@ -215,7 +215,9 @@ If A is logged in and B logs in with no earlier assessment, A's answers stay and
 ---
 
 ## Next.js conversion
-- [ ] One Next.js app (App Router, TypeScript); Express routes become route handlers
+- [x] Frontend on Next.js (App Router, TypeScript; `strict` still off)
+- [ ] Express routes become route handlers
+- [ ] Turn on TypeScript `strict`
 - [ ] Token in an httpOnly, Secure, SameSite cookie (resolves item 4)
 - [ ] Apply the fixes above during the move
 

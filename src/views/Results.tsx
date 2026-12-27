@@ -46,7 +46,7 @@ function isQuestionnaireComplete(answers) {
 export default function Results() {
   const { t, language } = useLanguage()
   const { answers, resetAnswers } = useAssessment()
-  const { user } = useAuth()
+  const { user, saveAuth } = useAuth()
   const router = useRouter()
   const inFlightRef = useRef(null)
   // 'idle' | 'saving' | 'saved' | 'error'
@@ -68,7 +68,8 @@ export default function Results() {
     inFlightRef.current = signature
     setSyncStatus('saving')
     try {
-      await api.submitAssessment(buildAssessmentPayload(answers))
+      const res = await api.submitAssessment(buildAssessmentPayload(answers))
+      saveAuth(user, localStorage.getItem('hercycle_token'), res.assessment)
       try {
         localStorage.setItem(SYNC_KEY, JSON.stringify({ userId, signature }))
       } catch {
@@ -80,7 +81,7 @@ export default function Results() {
       inFlightRef.current = null // allow a retry
       setSyncStatus('error')
     }
-  }, [answers, signature, userId])
+  }, [answers, signature, userId, user, saveAuth])
 
   // Save to the backend once per distinct set of complete answers. Revisiting
   // this page (or React StrictMode re-running effects) does not re-submit.
@@ -197,12 +198,13 @@ export default function Results() {
 
           {/* Unified Summary Sheet with internal PDF download */}
           <div className="mb-6">
-            <SummarySheet
+            {status === 'saved' && <SummarySheet
+              key={signature}
               t={t}
               language={language}
               answers={answers}
               score={score}
-            />
+            />}
           </div>
 
           <button

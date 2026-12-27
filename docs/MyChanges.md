@@ -125,3 +125,11 @@ Run with a temporary Vitest + Testing Library setup (installed with `--no-save`,
 - **TODO (blocked, no backend info yet):** confirm the statuses the backend returns for bad credentials, duplicate registration and rate limiting. The mapping above assumes 4xx for credentials, 409 for duplicates and 429 for rate limits.
 - **NOTE:** other 4xx errors on register now show a generic translated message instead of the server's own (English) text.
 - **NOTE:** the temporary tests were not kept. Adding permanent tests is fix.md item 11.
+
+---
+
+## Change 4: Next.js and TypeScript (frontend)
+Vite + React Router replaced by the Next.js App Router. Pages moved to `src/views/`, routes are in `src/app/`, route guards in `components/Guard.tsx`. `VITE_API_URL` is now `NEXT_PUBLIC_API_URL`. The app renders in the browser because it depends on `localStorage`. Unused `jspdf` removed.
+
+## Change 5: Session and result bugs (items 15, 16, 19, 20, 25)
+Answers reset when the user changes; the latest assessment is kept and updated after saving; the PDF sheet appears only after a save; POSTs are not retried; the previous-screening card now shows.

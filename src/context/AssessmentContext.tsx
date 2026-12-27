@@ -38,7 +38,7 @@ export function AssessmentProvider({ children }) {
         } catch {
           // ignore
         }
-      } else if (!user) {
+      } else {
         setAnswers(initialAnswers)
         try {
           localStorage.removeItem(STORAGE_KEY)

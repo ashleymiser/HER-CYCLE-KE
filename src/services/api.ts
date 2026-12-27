@@ -31,7 +31,7 @@ function getHeaders(isJson = true) {
 }
 
 // Resilient network fetcher with automated retry on transient failures
-async function resilientFetch(url, options = {}, retries = 2, delay = 350) {
+async function resilientFetch(url, options: RequestInit = {}, retries = options.method === 'POST' ? 0 : 2, delay = 350) {
   try {
     const res = await fetch(url, options);
     // Don't retry on client credential errors (400, 401, 409)

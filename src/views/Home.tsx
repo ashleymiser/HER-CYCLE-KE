@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { scoreAssessment } from '../utils/scoring'
 import { useRouter } from 'next/navigation'
 import { useLanguage } from '../context/LanguageContext'
 import { useAuth } from '../context/AuthContext'
@@ -25,7 +26,7 @@ export default function Home() {
         if (isMounted) {
           setPatient(data.user)
           setLatestAssessment(data.latestAssessment)
-          saveAuth(data.user, localStorage.getItem('hercycle_token'))
+          saveAuth(data.user, localStorage.getItem('hercycle_token'), data.latestAssessment)
         }
       } catch (err) {
         console.warn('Could not load remote profile:', err.message)
@@ -93,19 +94,16 @@ export default function Home() {
 
           <p className="text-plum-light leading-relaxed mb-6">{t('home.body')}</p>
 
-          {latestAssessment?.evaluation_results?.[0] && (
-            <div className="bg-sand-light border border-plum/10 rounded-2xl p-4 mb-6 text-left shadow-sm">
-              <div className="flex justify-between items-center mb-1">
-                <span className="text-xs uppercase tracking-wider font-mono text-plum-light">
-                  {language === 'sw' ? 'Tathmini Iliyopita' : 'Previous Screening'}
-                </span>
-                <span className="text-xs font-semibold px-2 py-0.5 rounded bg-rust/10 text-rust">
-                  {latestAssessment.evaluation_results[0].risk_level} {language === 'sw' ? 'Hatari' : 'Risk'}
-                </span>
-              </div>
+          {latestAssessment?.raw_questionnaire_data && (
+            <div className="bg-cream border border-sand-dark rounded-2xl p-4 mb-6 text-left">
+              <p className="text-xs uppercase tracking-wider font-mono text-plum-light">
+                {language === 'sw' ? 'Tathmini Iliyopita' : 'Previous Screening'}
+              </p>
+              <p className="text-sm font-semibold text-plum mt-1">
+                {t(`results.tier.${scoreAssessment(latestAssessment.raw_questionnaire_data).tier}`)}
+              </p>
               <p className="text-xs text-plum-light">
-                {language === 'sw' ? 'Ilikamilika: ' : 'Completed: '}
-                {new Date(latestAssessment.completed_at).toLocaleDateString()}
+                {new Date(latestAssessment.created_at).toLocaleDateString()}
               </p>
             </div>
           )}
