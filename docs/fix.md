@@ -223,6 +223,27 @@ If A is logged in and B logs in with no earlier assessment, A's answers stay and
 
 ---
 
+## Database: Turso
+
+**Decision (Dec 2026):** use Turso (SQLite-based, `@libsql/client`). If we need to switch to Neon or Supabase, we update the code then.
+
+### Points to weigh
+- **Ownership:** Supabase announced on 2 October 2026 that it is acquiring Turso; Turso says existing databases, APIs and workflows continue as before. <https://turso.tech/blog/turso-is-joining-supabase>
+- **Data location:** regions include Mumbai and Ireland. Health data stored outside Kenya needs checking under the Data Protection Act before real users (see item 26).
+- **Alternatives:** Neon or Supabase are Postgres, so the earlier Postgres code (commit 3) is the starting point for a switch.
+- **Cost of switching:** schema, queries, driver and environment variables change, and any real data has to be migrated. Database code is mainly in `src/server/`, `db/` and `scripts/`, with some SQL in the API routes.
+
+### To do
+- [x] Move the schema and queries to Turso (commit 4), tested against a local SQLite file
+- [ ] Create the Turso database (libSQL engine) and set `TURSO_DATABASE_URL` and `TURSO_AUTH_TOKEN` in Vercel
+- [ ] Run `npm run db:migrate` against it and test the deployed app
+- [ ] Choose the region and record it here
+- [ ] Set up backups that suit real users (check the plan's restore window)
+
+Items 22 and 23 were fixed for Postgres; with Turso, migration is still `npm run db:migrate`, and the Postgres TLS setting no longer applies.
+
+---
+
 ## Suggested order of work
 1. Items 2, 5 and 12: done
 2. Start the clinical review now (items 7, 13, 14), since it depends on other people
