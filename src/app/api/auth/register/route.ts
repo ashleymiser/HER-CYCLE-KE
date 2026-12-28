@@ -11,7 +11,7 @@ export const POST = route(async (req) => {
   if (!phone) return json({ error: 'Please enter a valid Kenyan phone number.' }, 400)
 
   const { rows } = await query(
-    `INSERT INTO patients (id, full_name, phone_number, preferred_language) VALUES ($1,$2,$3,$4)
+    `INSERT INTO patients (id, full_name, phone_number, preferred_language) VALUES (?,?,?,?)
      ON CONFLICT (phone_number) DO NOTHING RETURNING *`,
     [randomUUID(), name, phone, body.preferredLanguage === 'sw' ? 'sw' : 'en']
   )

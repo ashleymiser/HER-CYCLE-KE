@@ -12,7 +12,7 @@ export const POST = route(async (req) => {
   if (!phone) return json({ error: 'Invalid credentials' }, 401)
   await limit(`login:${phone}`, 10)
 
-  const p = (await query('SELECT * FROM patients WHERE phone_number = $1', [phone])).rows[0]
+  const p = (await query('SELECT * FROM patients WHERE phone_number = ?', [phone])).rows[0]
   if (!p || normName(p.full_name) !== normName(body.fullName)) return json({ error: 'Invalid credentials' }, 401)
   return json({ user: publicUser(p), token: sign(p.id), latestAssessment: await latestAssessment(p.id) })
 })

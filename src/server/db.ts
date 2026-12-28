@@ -1,14 +1,17 @@
-import { Pool } from 'pg'
+import { createClient, type Client, type InValue } from '@libsql/client'
 
-let pool: Pool
+let client: Client
 
-export function query(text: string, values: unknown[] = []) {
-  if (!pool) {
-    const url = process.env.DATABASE_URL
-    if (!url) throw new Error('DATABASE_URL is not set')
-    const local = /@(localhost|127\.0\.0\.1)[:/]/.test(url)
-    // Certificates are verified. Set DATABASE_CA if your provider uses its own.
-    pool = new Pool({ connectionString: url, max: 2, ssl: local ? false : { ca: process.env.DATABASE_CA } })
+export async function query(sql: string, args: InValue[] = []) {
+  if (!client) {
+    const url = process.env.TURSO_DATABASE_URL
+    if (!url) throw new Error('TURSO_DATABASE_URL is not set')
+    client = createClient({ url, authToken: process.env.TURSO_AUTH_TOKEN })
   }
-  return pool.query(text, values)
+  const { rows } = await client.execute({ sql, args })
+  return { rows: rows.map((r) => ({ ...r }) as any) }
 }
+
+// SQLite has no JSON column type, so the answers are stored as text.
+export const toAssessment = (row: any) =>
+  row ? { ...row, raw_questionnaire_data: JSON.parse(row.raw_questionnaire_data) } : null

@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto'
-import { query } from '@/server/db'
+import { query, toAssessment } from '@/server/db'
 import { json, readBody, requirePatient, route } from '@/server/http'
 import { FIELD_VALUES } from '@/utils/fieldConfig'
 import { buildAssessmentPayload } from '@/utils/scoring'
@@ -17,9 +17,9 @@ export const POST = route(async (req) => {
   const { rows } = await query(
     `INSERT INTO assessments (id, patient_id, cycle_regularity, cycle_length_days, has_acne, has_hirsutism,
        has_alopecia, has_metabolic_disorder, has_family_history_pcos, raw_questionnaire_data)
-     VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) RETURNING *`,
+     VALUES (?,?,?,?,?,?,?,?,?,?) RETURNING *`,
     [randomUUID(), patient.id, d.cycleRegularity, d.cycleLengthDays, d.hasAcne, d.hasHirsutism,
       d.hasAlopecia, d.hasMetabolicDisorder, d.hasFamilyHistoryPcos, JSON.stringify(answers)]
   )
-  return json({ assessment: rows[0] }, 201)
+  return json({ assessment: toAssessment(rows[0]) }, 201)
 })

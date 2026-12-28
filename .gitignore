@@ -32,3 +32,7 @@ hercycle.zip
 next-env.d.ts
 *.tsbuildinfo
 !.env.example
+
+# local database
+*.db
+*.db-*

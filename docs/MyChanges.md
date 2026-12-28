@@ -136,3 +136,6 @@ Answers reset when the user changes; the latest assessment is kept and updated a
 
 ## Change 6: Backend moved into Next.js (items 17, 18, 21-24)
 The Express API is now route handlers in `src/app/api/`, with shared code in `src/server/`. Same request and response shapes. Answers are validated and derived on the server using `utils/scoring.ts`, so there is one copy of the scoring. Rate limits are stored in the database (per IP and per phone). TLS certificates are verified. Run `npm run db:migrate` to create tables. CORS is no longer needed.
+
+## Change 7: Database moved from Postgres to Turso
+Uses `@libsql/client`. Schema rewritten for SQLite. Set `TURSO_DATABASE_URL` and `TURSO_AUTH_TOKEN`; locally `file:local.db` needs no account. No data was migrated (test data only). `DATABASE_URL` and `DATABASE_CA` are no longer used.

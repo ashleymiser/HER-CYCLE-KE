@@ -1,5 +1,5 @@
 import jwt from 'jsonwebtoken'
-import { query } from './db'
+import { query, toAssessment } from './db'
 
 export const json = (body: unknown, status = 200) =>
   Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } })
@@ -46,20 +46,22 @@ export async function requirePatient(req: Request) {
   } catch {
     throw new HttpError(401, '401 unauthorized')
   }
-  const patient = (await query('SELECT * FROM patients WHERE id = $1', [id])).rows[0]
+  const patient = (await query('SELECT * FROM patients WHERE id = ?', [id])).rows[0]
   if (!patient) throw new HttpError(401, '401 unauthorized')
   return patient
 }
 
 // Stored in the database so the limit holds across serverless instances.
 export async function limit(key: string, max: number) {
+  const now = new Date().toISOString()
+  const reset = new Date(Date.now() + 15 * 60_000).toISOString()
   const { rows } = await query(
-    `INSERT INTO rate_limits (key, hits, reset_at) VALUES ($1, 1, now() + interval '15 minutes')
+    `INSERT INTO rate_limits (key, hits, reset_at) VALUES (?1, 1, ?2)
      ON CONFLICT (key) DO UPDATE SET
-       hits = CASE WHEN rate_limits.reset_at < now() THEN 1 ELSE rate_limits.hits + 1 END,
-       reset_at = CASE WHEN rate_limits.reset_at < now() THEN excluded.reset_at ELSE rate_limits.reset_at END
+       hits = CASE WHEN rate_limits.reset_at < ?3 THEN 1 ELSE rate_limits.hits + 1 END,
+       reset_at = CASE WHEN rate_limits.reset_at < ?3 THEN excluded.reset_at ELSE rate_limits.reset_at END
      RETURNING hits`,
-    [key]
+    [key, reset, now]
   )
   if (rows[0].hits > max) throw new HttpError(429, 'Too many attempts. Please wait and try again.')
 }
@@ -80,5 +82,7 @@ export const publicUser = (r: any) => ({
 })
 
 export const latestAssessment = async (patientId: string) =>
-  (await query('SELECT * FROM assessments WHERE patient_id = $1 ORDER BY created_at DESC LIMIT 1', [patientId]))
-    .rows[0] || null
+  toAssessment(
+    (await query('SELECT * FROM assessments WHERE patient_id = ? ORDER BY created_at DESC, rowid DESC LIMIT 1', [patientId]))
+      .rows[0]
+  )
