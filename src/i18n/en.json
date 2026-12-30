@@ -243,5 +243,16 @@
     "forgotPin": "Forgot your PIN?",
     "pinNotSet": "There is a problem with your account. Please contact us for help: {{contact}}",
     "forgotPinHelp": "Contact us and we will send you instructions: {{contact}}"
+  },
+  "a11y": {
+    "assessment": "Health questionnaire"
+  },
+  "errors": {
+    "title": "Something went wrong",
+    "body": "Your saved answers are still on this device. Please try again.",
+    "retry": "Try again",
+    "home": "Go to the start",
+    "notFoundTitle": "Page not found",
+    "notFoundBody": "This page does not exist or has moved."
   }
 }

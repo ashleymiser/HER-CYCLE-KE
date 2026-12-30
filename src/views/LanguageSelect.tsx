@@ -18,7 +18,7 @@ export default function LanguageSelect() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center px-6 bg-sand">
+    <main className="min-h-screen flex flex-col items-center justify-center px-6 bg-sand">
       <div className="w-full max-w-sm">
         <p className="font-mono text-xs tracking-[0.2em] uppercase text-plum-light text-center mb-3">
           HerCycle Kenya
@@ -46,6 +46,6 @@ export default function LanguageSelect() {
           You can switch anytime from the top of the screen.
         </p>
       </div>
-    </div>
+    </main>
   )
 }

@@ -1,6 +1,6 @@
 'use client'
 
-import { createContext, useContext, useState, useMemo, useCallback } from 'react'
+import { createContext, useContext, useState, useEffect, useMemo, useCallback } from 'react'
 import en from '../i18n/en.json'
 import sw from '../i18n/sw.json'
 
@@ -51,6 +51,11 @@ export function LanguageProvider({ children }) {
     }
     setLanguageState(lang)
   }, [])
+
+  // Screen readers pick their pronunciation from this.
+  useEffect(() => {
+    document.documentElement.lang = language || 'en'
+  }, [language])
 
   const t = useCallback(
     (path: string, vars?: any) => {

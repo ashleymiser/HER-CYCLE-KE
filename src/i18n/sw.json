@@ -243,5 +243,16 @@
     "forgotPin": "Umesahau PIN?",
     "pinNotSet": "Kuna tatizo kwenye akaunti yako. Tafadhali wasiliana nasi: {{contact}}",
     "forgotPinHelp": "Wasiliana nasi nasi tutakutumia maelekezo: {{contact}}"
+  },
+  "a11y": {
+    "assessment": "Maswali ya afya"
+  },
+  "errors": {
+    "title": "Hitilafu imetokea",
+    "body": "Majibu uliyohifadhi bado yako kwenye kifaa hiki. Tafadhali jaribu tena.",
+    "retry": "Jaribu tena",
+    "home": "Rudi mwanzo",
+    "notFoundTitle": "Ukurasa haupatikani",
+    "notFoundBody": "Ukurasa huu haupo au umehamishwa."
   }
 }

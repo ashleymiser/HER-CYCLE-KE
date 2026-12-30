@@ -258,6 +258,16 @@ Items 22 and 23 were fixed for Postgres; with Turso, migration is still `npm run
 
 ---
 
+## Accessibility and error pages
+
+### 31. Accessibility and error pages (P2)
+- [x] Error, not-found and global error pages
+- [x] Page language follows the chosen language; landmarks, headings and error announcements
+- [x] Colour contrast and visible keyboard focus; axe-core scan of each page passes
+- [ ] Test by hand with a screen reader and keyboard only
+
+---
+
 ## Suggested order of work
 1. Items 2, 5 and 12: done
 2. Start the clinical review now (items 7, 13, 14), since it depends on other people

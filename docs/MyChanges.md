@@ -145,3 +145,6 @@ Login is phone + 6-digit PIN, stored as a salted scrypt hash. Five attempts per 
 
 ## Change 9: Session revocation (item 30)
 Each account has a `session_version`, carried in the session cookie. Logout raises it, so every earlier cookie for that account stops working, on all devices. Run `npm run db:migrate`. Everyone is logged out once.
+
+## Change 10: Accessibility and error pages (item 31)
+Added `error.tsx`, `global-error.tsx` and a real not-found page. `<html lang>` follows the language. Darker rust colour (#9C4A2D) for contrast, visible focus outline, reduced-motion support, headings, landmarks and announced errors.

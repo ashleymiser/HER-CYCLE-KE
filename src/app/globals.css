@@ -8,7 +8,7 @@
   --color-sand-dark: #EDE3D6;
   --color-sage: #7A8B69;
   --color-sage-light: #E4E9DD;
-  --color-rust: #C0674B;
+  --color-rust: #9C4A2D;
   --color-rust-light: #F3E1DA;
   --color-amber: #C99A3E;
   --color-amber-light: #F5EAD4;
@@ -27,6 +27,19 @@ html {
 body {
   background-color: var(--color-sand);
   color: var(--color-plum);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-plum) !important;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 @media print {

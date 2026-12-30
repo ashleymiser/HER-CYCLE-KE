@@ -46,6 +46,7 @@ export default function SummarySheet({ t, language, answers, score }: any) {
 
           // Preload hidden iframe with the localized PDF stream
           const iframe = document.createElement('iframe')
+          iframe.title = 'Doctor summary PDF'
           iframe.style.position = 'fixed'
           iframe.style.right = '0'
           iframe.style.bottom = '0'
@@ -154,10 +155,10 @@ export default function SummarySheet({ t, language, answers, score }: any) {
     <div className="bg-[#FAF7F2] border border-[#EBE5DC] rounded-2xl p-6 shadow-sm font-sans text-plum">
       {/* 1. PATIENT INFORMATION */}
       <div className="mb-4">
-        <p className="font-mono text-[11px] tracking-[0.15em] text-[#8C827A] uppercase mb-1">
+        <p className="font-mono text-[11px] tracking-[0.15em] text-[#6F665F] uppercase mb-1">
           {activeLang === 'sw' ? 'TAARIFA ZA MGONJWA' : 'PATIENT INFORMATION'}
         </p>
-        <h3 className="text-xl font-bold text-[#2D1527]">{patientName}</h3>
+        <h2 className="text-xl font-bold text-[#2D1527]">{patientName}</h2>
         {patientPhone && (
           <p className="text-sm text-[#736B66] mt-0.5">{patientPhone}</p>
         )}
@@ -169,7 +170,7 @@ export default function SummarySheet({ t, language, answers, score }: any) {
       <div className="mb-4">
         <p className="text-[15px] font-semibold text-[#2D1527]">
           {activeLang === 'sw' ? 'Tathmini ya Rotterdam:' : 'Rotterdam Evaluation:'}{' '}
-          <span className="text-[#C05638] font-bold">{tierLabel}</span>
+          <span className="text-[#9C4A2D] font-bold">{tierLabel}</span>
         </p>
         <p className="text-sm text-[#736B66] mt-0.5">
           {activeLang === 'sw'
@@ -229,7 +230,7 @@ export default function SummarySheet({ t, language, answers, score }: any) {
       </div>
 
       {actionError && (
-        <p role="alert" className="text-xs text-[#C05638] mt-3">
+        <p role="alert" className="text-xs text-[#9C4A2D] mt-3">
           {actionError}
         </p>
       )}

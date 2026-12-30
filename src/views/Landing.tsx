@@ -17,7 +17,7 @@ export default function Landing() {
   const { t } = useLanguage()
 
   return (
-    <>
+    <main>
       <div className={styles.grain}></div>
       <header className={styles.landingHeader}>
         <Link href="/landing" className={styles.logo}>
@@ -106,6 +106,6 @@ export default function Landing() {
       </section>
 
       <footer className={styles.pageFooter}>{t('landing.footer')}</footer>
-    </>
+    </main>
   )
 }

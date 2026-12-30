@@ -14,6 +14,7 @@ export default function OptionButton({ label, help, selected, onClick, accent = 
     <button
       type="button"
       onClick={onClick}
+      aria-pressed={selected}
       className="w-full text-left rounded-xl border px-4 py-3 mb-2 transition-colors
                  focus:outline-none focus:ring-2 focus:ring-offset-1"
       style={{

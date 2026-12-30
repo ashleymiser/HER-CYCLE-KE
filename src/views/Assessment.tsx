@@ -52,6 +52,7 @@ export default function Assessment() {
       </header>
 
       <main className="flex-1 flex flex-col items-center px-6 py-8">
+        <h1 className="sr-only">{t('a11y.assessment')}</h1>
         <div className="w-full max-w-lg">
           <div className="flex flex-col items-center mb-6">
             <CycleRing progress={section / TOTAL_SECTIONS} segments={TOTAL_SECTIONS} size={72} strokeWidth={6}>

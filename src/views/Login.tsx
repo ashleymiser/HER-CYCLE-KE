@@ -74,7 +74,7 @@ export default function Login() {
   }
 
   return (
-    <div>
+    <main>
       <header className={styles.landingHeader}>
         <Link href="/landing" className={styles.logo}>
           Her<span>Cycle</span> Kenya
@@ -88,11 +88,12 @@ export default function Login() {
         <form className={styles.journalPage} onSubmit={handleSubmit} autoComplete="off">
           <div className={styles.journalTape}></div>
           <p className={styles.journalEyebrow}>{t('login.eyebrow')}</p>
-          <h3 className={styles.journalTitle}>{t('login.title')}</h3>
+          <h1 className={styles.journalTitle}>{t('login.title')}</h1>
           <p className={styles.journalSub}>{t('login.sub')}</p>
 
           {error && (
             <div
+              role="alert"
               style={{
                 backgroundColor: '#fde8e8',
                 color: '#9b1c1c',
@@ -161,6 +162,6 @@ export default function Login() {
         </form>
       </section>
       {help && <Toast message={help} onClose={() => setHelp(null)} />}
-    </div>
+    </main>
   )
 }

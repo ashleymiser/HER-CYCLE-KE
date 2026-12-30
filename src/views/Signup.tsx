@@ -69,7 +69,7 @@ export default function Signup() {
   }
 
   return (
-    <div>
+    <main>
       <header className={styles.landingHeader}>
         <Link href="/landing" className={styles.logo}>
           Her<span>Cycle</span> Kenya
@@ -83,11 +83,12 @@ export default function Signup() {
         <form className={styles.journalPage} onSubmit={handleSubmit} autoComplete="on">
           <div className={styles.journalTape}></div>
           <p className={styles.journalEyebrow}>{t('signup.eyebrow')}</p>
-          <h3 className={styles.journalTitle}>{t('signup.title')}</h3>
+          <h1 className={styles.journalTitle}>{t('signup.title')}</h1>
           <p className={styles.journalSub}>{t('signup.sub')}</p>
 
           {error && (
             <div
+              role="alert"
               style={{
                 backgroundColor: '#fde8e8',
                 color: '#9b1c1c',
@@ -169,6 +170,6 @@ export default function Signup() {
           </button>
         </form>
       </section>
-    </div>
+    </main>
   )
 }

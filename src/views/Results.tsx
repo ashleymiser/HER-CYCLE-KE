@@ -138,9 +138,9 @@ export default function Results() {
           </p>
 
           <div className={`rounded-xl p-4 mb-5 ${accent.bg}`}>
-            <div className={`font-display font-bold text-lg mb-1 ${accent.text}`}>
+            <h1 className={`font-display font-bold text-lg mb-1 ${accent.text}`}>
               {t(`results.tier.${tier}`)}
-            </div>
+            </h1>
             <div className="text-xs text-plum">
               {t('results.criteriaFlagged', { count: flagCount })}
             </div>
