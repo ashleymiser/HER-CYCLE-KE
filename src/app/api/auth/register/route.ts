@@ -21,5 +21,5 @@ export const POST = route(async (req) => {
     [randomUUID(), name, phone, body.preferredLanguage === 'sw' ? 'sw' : 'en', hashPin(pin)]
   )
   if (!rows[0]) return json({ error: 'An account with this phone number already exists.' }, 409)
-  return withSession({ user: publicUser(rows[0]) }, rows[0].id, 201)
+  return withSession({ user: publicUser(rows[0]) }, rows[0], 201)
 })

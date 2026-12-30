@@ -254,7 +254,7 @@ Items 22 and 23 were fixed for Postgres; with Turso, migration is still `npm run
 - [x] Repeated `POST /api/auth/logout` calls
 
 ### 30. Sessions cannot be revoked (P1)
-- [ ] Logout only clears the cookie; a copied cookie stays valid for up to 30 days
+- [x] Logout only clears the cookie; a copied cookie stays valid for up to 30 days *(logout now cancels all of that account's sessions)*
 
 ---
 

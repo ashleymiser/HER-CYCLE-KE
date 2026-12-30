@@ -17,5 +17,5 @@ export const POST = route(async (req) => {
 
   // A correct PIN clears the failed-attempt count.
   await query('DELETE FROM rate_limits WHERE key = ?', [`login:${phone}`])
-  return withSession({ user: publicUser(p), latestAssessment: await latestAssessment(p.id) }, p.id)
+  return withSession({ user: publicUser(p), latestAssessment: await latestAssessment(p.id) }, p)
 })

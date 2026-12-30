@@ -3,6 +3,7 @@ CREATE TABLE IF NOT EXISTS patients (
   full_name          TEXT NOT NULL,
   phone_number       TEXT NOT NULL UNIQUE,
   pin_hash           TEXT,
+  session_version    INTEGER NOT NULL DEFAULT 0,
   preferred_language TEXT NOT NULL DEFAULT 'en',
   created_at         TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
 );

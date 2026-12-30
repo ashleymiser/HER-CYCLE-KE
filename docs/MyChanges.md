@@ -142,3 +142,6 @@ Uses `@libsql/client`. Schema rewritten for SQLite. Set `TURSO_DATABASE_URL` and
 
 ## Change 8: PIN login and cookie sessions (items 3, 4)
 Login is phone + 6-digit PIN, stored as a salted scrypt hash. Five attempts per phone per 15 minutes. The session is an httpOnly cookie; no token in browser storage. Saved-profile suggestions removed. Accounts without a PIN, and forgotten PINs, show a toast asking the user to contact us (`NEXT_PUBLIC_SUPPORT_CONTACT`, placeholder for now). Run `npm run db:migrate` to add `pin_hash`.
+
+## Change 9: Session revocation (item 30)
+Each account has a `session_version`, carried in the session cookie. Logout raises it, so every earlier cookie for that account stops working, on all devices. Run `npm run db:migrate`. Everyone is logged out once.

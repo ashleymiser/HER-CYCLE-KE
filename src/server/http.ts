@@ -41,23 +41,24 @@ export const sessionCookie = (value: string, maxAge = DAYS_30) =>
   `hc_session=${value}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${maxAge}` +
   (process.env.NODE_ENV === 'production' ? '; Secure' : '')
 
-export function withSession(body: unknown, patientId: string, status = 200) {
+export function withSession(body: unknown, patient: any, status = 200) {
   const res = json(body, status)
-  res.headers.set('Set-Cookie', sessionCookie(jwt.sign({ sub: patientId }, secret(), { expiresIn: DAYS_30 })))
+  res.headers.set('Set-Cookie', sessionCookie(jwt.sign({ sub: patient.id, v: patient.session_version }, secret(), { expiresIn: DAYS_30 })))
   return res
 }
 
 export async function requirePatient(req: Request) {
   const token = /(?:^|;\s*)hc_session=([^;]+)/.exec(req.headers.get('cookie') || '')?.[1] || ''
   const key = secret()
-  let id: string
+  let claims: jwt.JwtPayload
   try {
-    id = (jwt.verify(token, key) as jwt.JwtPayload).sub
+    claims = jwt.verify(token, key) as jwt.JwtPayload
   } catch {
     throw new HttpError(401, '401 unauthorized')
   }
-  const patient = (await query('SELECT * FROM patients WHERE id = ?', [id])).rows[0]
-  if (!patient) throw new HttpError(401, '401 unauthorized')
+  const patient = (await query('SELECT * FROM patients WHERE id = ?', [claims.sub])).rows[0]
+  // Logging out raises session_version, which cancels every older cookie.
+  if (!patient || claims.v !== patient.session_version) throw new HttpError(401, '401 unauthorized')
   return patient
 }
 
