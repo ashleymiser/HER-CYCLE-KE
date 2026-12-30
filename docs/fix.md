@@ -4,6 +4,8 @@
 
 > **Guiding principle:** HerCycle is a **screening tool, not a diagnostic tool**. Code, field names, copy, and PDF wording should reflect that. Nothing should claim or imply that a user has been diagnosed with anything.
 
+Last checked against the code: 30 Dec 2026. File names in older items (`.js`, `.jsx`, `vercel.json`) are from before the Next.js move.
+
 Status key: `[ ]` open, `[x]` done. Priority: **P0** blocks launch, **P1** should fix soon, **P2** cleanup.
 
 ---
@@ -11,12 +13,12 @@ Status key: `[ ]` open, `[x]` done. Priority: **P0** blocks launch, **P1** shoul
 ## From the initial review
 
 ### 1. README out of date with the code (P1)
-- [ ] Update "Status" to reflect what exists now: auth (`/auth/login`, `/auth/register`), `/patient/me`, `/assessments`, `/reports/doctor-summary`, `/gynecologists`
-- [ ] Remove "signup is local only" and "backend not built" wording
-- [ ] Document the backend (repo link or contract), since it is not in this repo
-- [ ] Document env vars: `VITE_API_URL` (default `http://localhost:5000/api`)
-- [ ] Fix the app-flow section: `/login` is missing, and `/home`, `/assessment`, `/results` are now protected
-- [ ] Clarify the Supabase mention in `Results.jsx` comments: is it actually used?
+- [x] Update "Status" to reflect what exists now: auth (`/auth/login`, `/auth/register`), `/patient/me`, `/assessments`, `/reports/doctor-summary`, `/gynecologists` *(README rewritten)*
+- [x] Remove "signup is local only" and "backend not built" wording *(README rewritten)*
+- [x] Document the backend (repo link or contract), since it is not in this repo *(now part of this project; README lists the API routes)*
+- [x] Document env vars: `VITE_API_URL` (default `http://localhost:5000/api`) *(README lists them; `VITE_API_URL` is replaced by the optional `NEXT_PUBLIC_API_URL`, which the README does not list)*
+- [x] Fix the app-flow section: `/login` is missing, and `/home`, `/assessment`, `/results` are now protected *(README "Pages and API" table)*
+- [x] Clarify the Supabase mention in `Results.jsx` comments: is it actually used? *(mention no longer in the Results page)*
 
 ### 2. Assessment payload mismatch in `Results.jsx` (P0)
 Changes made are documented in [MyChanges.md, Change 1](./MyChanges.md#change-1-assessment-payload-mapping-fix-item-2).
@@ -31,6 +33,8 @@ Real answer keys are `cycleLength`, `periodsLast12`, `gone3mo`, `acne`, `excessH
 - [x] Also send the computed `tier`, `c1`, `c2`, `c3` so the server doesn't have to re-derive them differently *(sent as `riskTier`, `criteria`, `flagCount`, `onMedication`; backend must accept them)*
 - [x] Confirm the backend's PDF uses the same scoring logic as `scoring.js` *(same tier on all 11,520 combinations tested; the logic is duplicated, and both copies share item 13/14 flaws)*
 - [x] Confirm the backend accepts the new fields *(not rejected, but silently ignored and not stored)*
+Update: the server now works out these fields and the score itself (item 17), so the client's copies are ignored.
+
 - [ ] Rename `hasMetabolicDisorder` to a screening-appropriate name (e.g. `hasMetabolicSigns`). The current name reads like a diagnosis. No longer blocked: the column is `has_metabolic_disorder` in `schema.sql`
 - [ ] **NOTE:** `hasAcne` counts *mild* acne, but the C2 criterion in `scoring.js` only counts *moderate or severe*. This matches the previous scoring behaviour. It is a clinical judgement, so raise it in the item 7 review
 
@@ -47,23 +51,23 @@ Anyone who knows a girl's name and number can log in and read her health data. U
 
 - [x] Existing accounts without a PIN: show an error toast asking the user to contact us; do not let them set a PIN from the app
 - [x] Forgotten PIN: same route (contact us, we send instructions)
-- [ ] Add the contact detail shown in the toast (**needed**), in English and Kiswahili
+- [ ] Add the contact detail shown in the toast (**needed**), in English and Kiswahili *(messages exist in both languages; `NEXT_PUBLIC_SUPPORT_CONTACT` is still empty, so users see "[contact to be added]")*
 - [ ] **TODO (later):** self-service recovery for real users, covering existing accounts and forgotten PINs, with identity verification so name + phone alone is not enough
 - [ ] **TODO (before real users):** write the steps we follow to verify someone who contacts us, including guardian involvement for minors
-- [ ] Note: the saved-profiles list currently gives one-tap login to earlier users of a shared device
+- [x] Note: the saved-profiles list currently gives one-tap login to earlier users of a shared device *(no longer applies; the list was removed)*
 - [x] Choose a scheme: SMS OTP or PIN/password *(PIN)*
-- [ ] Rate-limit login attempts server-side
-- [ ] Remove the `autoComplete="new-password"` hacks on non-password fields in `Login.jsx`
-- [ ] Review the `hercycle_saved_profiles` suggestion list: it stores names and phone numbers in `localStorage`, which is a privacy risk on shared or family devices
-- [ ] Add logout button/flow visible in the app (confirm it exists in the UI)
+- [x] Rate-limit login attempts server-side *(done under item 18: per phone and per IP, stored in the database)*
+- [ ] Remove the `autoComplete="new-password"` hacks on non-password fields in `Login.jsx` *(still on the phone field in `Login.tsx`)*
+- [x] Review the `hercycle_saved_profiles` suggestion list: it stores names and phone numbers in `localStorage`, which is a privacy risk on shared or family devices *(removed; old copies are deleted when the app loads)*
+- [x] Add logout button/flow visible in the app (confirm it exists in the UI) *(exists on `/home` only)*
 - [ ] Decide on parental-consent handling for under-18 users (legal and ethical review)
 
 ### 4. Token storage in `localStorage` (P1)
 - Note: saved answers are already cleared on logout by `AssessmentContext`; `hercycle_saved_profiles` is not cleared
-- [ ] Evaluate httpOnly, Secure, SameSite cookies instead of `localStorage` for the token
-- [ ] If staying with `localStorage`: add a Content-Security-Policy header in `vercel.json`, set short token expiry, and add refresh logic
-- [ ] Stop caching the full user and `latestAssessment` (health data) in `localStorage` longer than needed
-- [ ] Clear `hercycle-assessment-answers` and all `hercycle_*` keys on logout (currently only user, token and last_assessment are cleared)
+- [x] Evaluate httpOnly, Secure, SameSite cookies instead of `localStorage` for the token *(done: session is an httpOnly cookie)*
+- [x] If staying with `localStorage`: add a Content-Security-Policy header in `vercel.json`, set short token expiry, and add refresh logic *(no longer applies; the token is not in `localStorage`)*
+- [ ] Stop caching the full user and `latestAssessment` (health data) in `localStorage` longer than needed *(still open: `hercycle_user` holds name, phone and latest assessment; `hercycle_last_assessment` is written but never read)*
+- [x] Clear `hercycle-assessment-answers` and all `hercycle_*` keys on logout (currently only user, token and last_assessment are cleared) *(answers are reset and the user, last-assessment and sync keys removed; the language choice is kept)*
 
 ### 5. Fragile logic (P1)
 Changes made are documented in [MyChanges.md, Change 2](./MyChanges.md#change-2-fragile-logic-fixes-item-5).
@@ -77,11 +81,11 @@ Changes made are documented in [MyChanges.md, Change 2](./MyChanges.md#change-2-
 - [ ] **NOTE:** `AssessmentContext` still triggers an `oxlint` `set-state-in-effect` warning (pre-existing). Not touched here
 
 ### 6. Leftovers and cleanup (P2)
-- [ ] Remove `jspdf` from `package.json` if the PDF stays server-generated (it is unused)
-- [ ] `api.getGynecologists()` is defined but never called: wire up the doctor directory or remove it
-- [ ] Delete the stray `git` file in the repo root (contents: `master to main`)
-- [ ] Remove `src/assets/vite.svg` and the unused `public/icons.svg` if not referenced
-- [ ] Remove the leading space/indent at the top of `AuthContext.jsx`
+- [x] Remove `jspdf` from `package.json` if the PDF stays server-generated (it is unused) *(removed)*
+- [ ] `api.getGynecologists()` is defined but never called: wire up the doctor directory or remove it *(still unused; the endpoint returns an empty list)*
+- [x] Delete the stray `git` file in the repo root (contents: `master to main`) *(gone)*
+- [x] Remove `src/assets/vite.svg` and the unused `public/icons.svg` if not referenced *(both gone)*
+- [x] Remove the leading space/indent at the top of `AuthContext.jsx` *(gone in `AuthContext.tsx`)*
 - [ ] Check `AssessmentContext`: `resetAnswers` and `clearSavedDraft` are identical, so merge them
 - [ ] Mixed code style (semicolons in `api.js` and `AuthContext`, none elsewhere): pick one and add a formatter
 
@@ -101,30 +105,30 @@ Changes made are documented in [MyChanges.md, Change 2](./MyChanges.md#change-2-
 ## Additional items spotted while reading
 
 ### 8. i18n (P1)
-- [ ] Add a script or CI check that `en.json` and `sw.json` have identical key structure (the README says this is a manual rule)
+- [ ] Add a script or CI check that `en.json` and `sw.json` have identical key structure (the README says this is a manual rule) *(no check yet; compared by hand on 30 Dec: 158 keys each, none missing)*
 - [ ] Missing keys silently render as raw paths (e.g. `landing.footer`): log a dev warning in `t()`
 - [ ] `Assessment.jsx` detects missing help text with `help.startsWith('assessment.')`, which is brittle. Have `t()` return `null` or accept a fallback argument
 - [ ] Have a native Kiswahili speaker review the translations, especially the medical wording
-- [ ] Several hard-coded English fallbacks exist. Login/Signup validation and auth errors are now in i18n; still to audit: the `Please wait...` fallback in `Login.jsx`, the English-only `SummarySheet` labels, and `aria-label`s
+- [ ] Several hard-coded English fallbacks exist. Login/Signup validation and auth errors are now in i18n; still to audit: the `Please wait...` fallback in `Login.jsx`, the English-only `SummarySheet` labels, and `aria-label`s *(still hard-coded: `Home` (greeting, log out, previous screening, retake), `SummarySheet`, `LanguageSelect`, and the `Spinner` and `Toast` labels)*
 
 ### 9. Input validation (P1)
-- [ ] Validate phone number format (Kenyan formats: `07xx`, `01xx`, `+254`) and normalise before sending
-- [ ] Trim and length-limit the name field
+- [x] Validate phone number format (Kenyan formats: `07xx`, `01xx`, `+254`) and normalise before sending *(done on the server; the form only shows a general translated error)*
+- [x] Trim and length-limit the name field *(server: 2 to 100 characters)*
 - [ ] Handle duplicate registration (409) with a clear message and a link to log in *(message done in item 12; the link to log in is still to add)*
 
 ### 10. Product gaps from the README (P2)
 - [ ] Cross-device resume of in-progress assessments (needs a draft-save endpoint; currently only completed assessments sync)
 - [ ] Doctor directory with `wa.me` WhatsApp links
 - [ ] Partner pharmacy discount referrals
-- [ ] Dedicated error page (404 currently redirects silently to `/`)
+- [x] Dedicated error page (404 currently redirects silently to `/`) *(done in item 31)*
 - [ ] Styling and colour polish pass
 
 ### 11. Quality and ops (P2)
 - [ ] No tests at all: add Vitest and React Testing Library for scoring, the assessment flow, and auth guards
 - [ ] Add a CI workflow running `npm run lint` and `npm run build`
-- [ ] `vite.config.js` `manualChunks` matches `'react'` by substring, so `react-router-dom` and `lucide-react` can land in `vendor-react`. Verify with a bundle analysis
-- [ ] Add an `.env.example` file
-- [ ] Accessibility check: keyboard focus on option buttons, colour contrast, screen reader labels on the `CycleRing`
+- [x] `vite.config.js` `manualChunks` matches `'react'` by substring, so `react-router-dom` and `lucide-react` can land in `vendor-react`. Verify with a bundle analysis *(no longer applies; Vite was replaced by Next.js)*
+- [x] Add an `.env.example` file *(added)*
+- [x] Accessibility check: keyboard focus on option buttons, colour contrast, screen reader labels on the `CycleRing` *(done in item 31)*
 - [ ] Add analytics/error monitoring that does not capture health answers
 
 ### 12. New findings from the item 5 work
@@ -169,7 +173,8 @@ If A is logged in and B logs in with no earlier assessment, A's answers stay and
 
 ### 18. Weak login protection on the server (P0)
 - [x] Shared (not in-memory) rate limiting plus a per-account limit; the current per-IP limit will not hold across Vercel instances
-- [ ] Decide how to handle signup revealing whether a number is registered (409)
+- [ ] Decide how to handle signup revealing whether a number is registered (409). Login can also reveal it: accounts without a PIN return 403, and (from reading the code) unknown numbers answer without the PIN hashing step
+- [ ] **Lockout risk:** after 5 wrong PINs, even the correct PIN is refused for up to 15 minutes, so anyone who knows a number can lock its owner out *(confirmed in local testing, 30 Dec)*
 
 ### 19. `Home` wipes `latestAssessment` from the session (P1)
 - [x] Keep it when refreshing the user, and update it after each save; stale values can show "saved" wrongly
@@ -199,18 +204,18 @@ If A is logged in and B logs in with no earlier assessment, A's answers stay and
 - [ ] Check duties under Kenya's Data Protection Act for minors' health data
 
 ### 27. Vulnerable dependencies (P1)
-`npm audit`: 5 in the frontend (1 critical, 3 high, 1 moderate); 0 in the backend.
-- [ ] Update Vite and React Router; remove `jspdf` (item 6), which should also drop `dompurify`
+At the time of the audit, `npm audit` showed 5 in the frontend (1 critical, 3 high, 1 moderate); 0 in the backend.
+- [x] Update Vite and React Router; remove `jspdf` (item 6), which should also drop `dompurify` *(`npm audit` on 30 Dec: 0 vulnerabilities; Vite, React Router and `jspdf` are gone)*
 
 ### 28. Copy, naming and cleanup (P2)
 - [ ] Landing page advertises pharmacy discounts and guardian features that do not exist
 - [ ] Source the 9.8% figure (the adolescent guideline paper gives about 8%)
 - [ ] `Home` shows "PCOS"; the rest says PMOS
-- [ ] Broken font `preconnect` in `index.html`; `<html lang>` does not follow the chosen language
+- [x] Broken font `preconnect` in `index.html`; `<html lang>` does not follow the chosen language *(`index.html` is gone and `<html lang>` follows the language)*
 - [ ] Hard-coded strings in `Home`, `SummarySheet` and `LanguageSelect` (extends item 8)
-- [ ] Backend: empty README, no lockfile
-- [ ] Root `fix.md` deletion is uncommitted
-- [ ] 5 lint warnings
+- [x] Backend: empty README, no lockfile *(no longer applies; one project with a README and lockfile)*
+- [x] Root `fix.md` deletion is uncommitted *(no longer pending)*
+- [ ] 7 lint warnings (0 errors) as of 30 Dec
 
 ---
 
@@ -219,7 +224,7 @@ If A is logged in and B logs in with no earlier assessment, A's answers stay and
 - [x] Express routes become route handlers
 - [ ] Turn on TypeScript `strict`
 - [x] Token in an httpOnly, Secure, SameSite cookie (resolves item 4)
-- [ ] Apply the fixes above during the move
+- [x] Apply the fixes above during the move *(move is done; what remains is tracked in the items above)*
 
 ---
 
@@ -235,9 +240,9 @@ If A is logged in and B logs in with no earlier assessment, A's answers stay and
 
 ### To do
 - [x] Move the schema and queries to Turso (commit 4), tested against a local SQLite file
-- [ ] Create the Turso database (libSQL engine) and set `TURSO_DATABASE_URL` and `TURSO_AUTH_TOKEN` in Vercel
-- [ ] Run `npm run db:migrate` against it and test the deployed app
-- [ ] Choose the region and record it here
+- [ ] Create the Turso database (libSQL engine) and set `TURSO_DATABASE_URL` and `TURSO_AUTH_TOKEN` in Vercel *(database exists in `aws-us-east-2`, going by the local issue log; Vercel variables not confirmed)*
+- [ ] Run `npm run db:migrate` against it and test the deployed app *(deployed app not yet tested)*
+- [ ] Choose the region and record it here *(staying on `aws-us-east-2` until the team meeting, item 29)*
 - [ ] Set up backups that suit real users (check the plan's restore window)
 
 Items 22 and 23 were fixed for Postgres; with Turso, migration is still `npm run db:migrate`, and the Postgres TLS setting no longer applies.
@@ -248,10 +253,13 @@ Items 22 and 23 were fixed for Postgres; with Turso, migration is still `npm run
 
 ### 29. Performance and reliability check (P1)
 - [ ] Sit down and confirm everything works optimally, end to end
-- [ ] Slow sign-up: 4.2 s and 7.2 s in local testing
+- [ ] Slow sign-up: 4.2 s and 7.2 s in local testing *(also seen: 10.5 s on the failed request)*
 - [ ] Turso connection timed out after 10 s, and sign-up returned a 500
 - [ ] Team meeting to decide the database region; staying on `aws-us-east-2` (Ohio) until then (affects item 26)
-- [x] Repeated `POST /api/auth/logout` calls
+- [ ] Very slow login (4 to 15 s)
+- [ ] Repeated `GET /api/patient/me` 401 on `/home`: both `Home` and `AuthContext` request it
+- [x] Could not log back in after restarting the dev server *(not a bug: wrong PIN was entered)*
+- [x] Repeated `POST /api/auth/logout` calls *(`issues.log` still says "to confirm")*
 
 ### 30. Sessions cannot be revoked (P1)
 - [x] Logout only clears the cookie; a copied cookie stays valid for up to 30 days *(logout now cancels all of that account's sessions)*
@@ -264,14 +272,28 @@ Items 22 and 23 were fixed for Postgres; with Turso, migration is still `npm run
 - [x] Error, not-found and global error pages
 - [x] Page language follows the chosen language; landmarks, headings and error announcements
 - [x] Colour contrast and visible keyboard focus; axe-core scan of each page passes
-- [ ] Test by hand with a screen reader and keyboard only
+- [x] Test by hand with a screen reader and keyboard only *(tested by the team, all fine)*
+
+---
+
+## From the project review (30 Dec 2026)
+
+Found by reading the code; neither has been reproduced in a browser.
+
+### 32. Print fallback likely prints a blank page (P2)
+If preparing the PDF for printing fails, `SummarySheet` calls `window.print()`. The print styles in `globals.css` hide everything except `.printable`, and no element has that class.
+- [ ] Show the translated PDF error instead, or mark the summary as `printable`
+
+### 33. Screen and PDF can disagree across two devices (P1)
+`Results` treats answers as saved if this device saved them before, even when the server now holds newer answers from another device. The screen then shows the old answers while the PDF uses the newer ones.
+- [ ] Trust the server's latest assessment, and use the local record only when the server's is not known
+- [ ] Decide what a returning device should show: its own answers or the latest saved ones
 
 ---
 
 ## Suggested order of work
-1. Items 2, 5 and 12: done
+1. Done or mostly done: items 2, 5, 12, 15-17, 19-25, 27, 30, 31 and the Next.js move with PIN login
 2. Start the clinical review now (items 7, 13, 14), since it depends on other people
-3. Next.js conversion with PIN auth and server validation (items 3, 4, 16-18, 22-25)
-4. Result, PDF and session bugs (items 15, 19-21)
-5. Privacy (item 26) and dependencies (item 27) before launch
-6. Items 1, 6, 8-11 and 28
+3. Before real users: support contact and account verification steps (item 3), privacy (item 26), lockout and number disclosure (item 18)
+4. Deploy and test on Turso and Vercel, and look into speed and timeouts (item 29)
+5. Item 33, then items 32, 6, 8, 9, 11 and 28

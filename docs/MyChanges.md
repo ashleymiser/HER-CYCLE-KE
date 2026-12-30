@@ -2,6 +2,8 @@
 
 A running record of everything altered in HerCycle Kenya: what changed, why, and which files were touched. Open work lives in [fix.md](./fix.md).
 
+Changes 1 to 3 were made before the Next.js move, so their file names (`.js`, `.jsx`) are the old ones.
+
 > **Guiding principle:** HerCycle is a **screening tool, not a diagnostic tool**. All changes should keep it that way.
 
 ---
@@ -41,9 +43,9 @@ A running record of everything altered in HerCycle Kenya: what changed, why, and
 - Not yet run against the backend or in the full app (no backend info available yet).
 
 ### Notes and TODOs
-- **TODO (blocked, no backend info yet):** confirm the backend accepts the new fields and doesn't reject unknown ones.
-- **TODO (blocked, no backend info yet):** confirm the server-side PDF uses the same scoring logic, so the on-screen tier and the PDF tier can't disagree.
-- **TODO (blocked, no backend info yet):** `hasMetabolicDisorder` is a screening-sign flag, not a diagnosis. The name reads like a diagnosis, so rename it (e.g. `hasMetabolicSigns`) once the backend schema is known.
+- **TODO (blocked, no backend info yet):** confirm the backend accepts the new fields and doesn't reject unknown ones. **Resolved:** the server now computes derived fields itself and ignores the client's copies (Change 6).
+- **TODO (blocked, no backend info yet):** confirm the server-side PDF uses the same scoring logic, so the on-screen tier and the PDF tier can't disagree. **Resolved:** screen and PDF use the same `utils/scoring.ts` (Change 6).
+- **TODO (blocked, no backend info yet):** `hasMetabolicDisorder` is a screening-sign flag, not a diagnosis. The name reads like a diagnosis, so rename it (e.g. `hasMetabolicSigns`) once the backend schema is known. **Update:** no longer blocked (the column is in `db/schema.sql`), but the rename is still open.
 - **NOTE:** `hasAcne` counts mild acne, but the C2 criterion only counts moderate or severe acne. This matches the old scoring behaviour. It is a clinical call to raise in the clinical review (fix.md item 7).
 
 
@@ -122,7 +124,7 @@ Run with a temporary Vitest + Testing Library setup (installed with `--no-save`,
 
 ### Notes and TODOs
 - **TODO:** native-speaker review of the new Kiswahili strings.
-- **TODO (blocked, no backend info yet):** confirm the statuses the backend returns for bad credentials, duplicate registration and rate limiting. The mapping above assumes 4xx for credentials, 409 for duplicates and 429 for rate limits.
+- **TODO (blocked, no backend info yet):** confirm the statuses the backend returns for bad credentials, duplicate registration and rate limiting. The mapping above assumes 4xx for credentials, 409 for duplicates and 429 for rate limits. **Resolved:** 400 invalid input, 401 bad credentials, 403 PIN not set, 409 duplicate, 429 rate limit.
 - **NOTE:** other 4xx errors on register now show a generic translated message instead of the server's own (English) text.
 - **NOTE:** the temporary tests were not kept. Adding permanent tests is fix.md item 11.
 
@@ -148,3 +150,25 @@ Each account has a `session_version`, carried in the session cookie. Logout rais
 
 ## Change 10: Accessibility and error pages (item 31)
 Added `error.tsx`, `global-error.tsx` and a real not-found page. `<html lang>` follows the language. Darker rust colour (#9C4A2D) for contrast, visible focus outline, reduced-motion support, headings, landmarks and announced errors.
+
+## Change 11: Repeated logout calls (item 29)
+`AuthContext` now calls the logout API only when there is a session to end. `docs/issues.log` still lists this as "fix applied, to confirm".
+
+## Change 12: README rewrite (item 1)
+README now describes the Next.js app: setup, environment variables, scripts, layout, pages and API routes, accounts, translations and deployment.
+
+## Change 13: Project review and fix list update (30 Dec 2026)
+Documentation only; no code changed.
+
+**Files changed:** `docs/fix.md`, `docs/MyChanges.md`
+
+- Ticked finished or outdated items, each with a short note.
+- Added the open problems from the issue log to item 29, lockout and number disclosure to item 18, and new items 32 (print fallback) and 33 (two devices).
+
+**Verification**
+- `npm ci` and `npm run build` pass; `npm run lint` shows 7 warnings and 0 errors; `npm audit` shows 0 vulnerabilities.
+- `en.json` and `sw.json` each have 158 keys, with none missing.
+- API on a local database file: registration and login work, including after a server restart; empty answers are rejected; the Kiswahili PDF is generated; a cookie copied before logout is refused afterwards; 5 wrong PINs lead to 429, also for the correct PIN.
+- Manual screen reader and keyboard test (item 31): done by the team, all fine.
+- The earlier failed login after a restart was a wrong PIN, not a bug.
+- **Not covered:** browser testing as part of this review, Turso cloud and Vercel.
