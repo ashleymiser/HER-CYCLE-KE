@@ -250,7 +250,7 @@ Items 22 and 23 were fixed for Postgres; with Turso, migration is still `npm run
 - [ ] Sit down and confirm everything works optimally, end to end
 - [ ] Slow sign-up: 4.2 s and 7.2 s in local testing
 - [ ] Turso connection timed out after 10 s, and sign-up returned a 500
-- [ ] The database is in `aws-us-east-2` (Ohio): consider a region nearer Kenya, and record it (affects item 26)
+- [ ] Team meeting to decide the database region; staying on `aws-us-east-2` (Ohio) until then (affects item 26)
 - [x] Repeated `POST /api/auth/logout` calls
 
 ### 30. Sessions cannot be revoked (P1)
