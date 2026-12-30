@@ -19,7 +19,8 @@ export function AuthProvider({ children }) {
 
   const logout = useCallback(() => {
     setUser(null);
-    api.logout().catch(() => {});
+    // Only call the server if there was a session to end.
+    if (localStorage.getItem('hercycle_user')) api.logout().catch(() => {});
     localStorage.removeItem('hercycle_user');
         localStorage.removeItem('hercycle_last_assessment');
     localStorage.removeItem('hercycle_synced_assessment');

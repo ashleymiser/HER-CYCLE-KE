@@ -244,6 +244,20 @@ Items 22 and 23 were fixed for Postgres; with Turso, migration is still `npm run
 
 ---
 
+## To review together
+
+### 29. Performance and reliability check (P1)
+- [ ] Sit down and confirm everything works optimally, end to end
+- [ ] Slow sign-up: 4.2 s and 7.2 s in local testing
+- [ ] Turso connection timed out after 10 s, and sign-up returned a 500
+- [ ] The database is in `aws-us-east-2` (Ohio): consider a region nearer Kenya, and record it (affects item 26)
+- [x] Repeated `POST /api/auth/logout` calls
+
+### 30. Sessions cannot be revoked (P1)
+- [ ] Logout only clears the cookie; a copied cookie stays valid for up to 30 days
+
+---
+
 ## Suggested order of work
 1. Items 2, 5 and 12: done
 2. Start the clinical review now (items 7, 13, 14), since it depends on other people
