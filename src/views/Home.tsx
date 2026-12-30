@@ -26,7 +26,7 @@ export default function Home() {
         if (isMounted) {
           setPatient(data.user)
           setLatestAssessment(data.latestAssessment)
-          saveAuth(data.user, localStorage.getItem('hercycle_token'), data.latestAssessment)
+          saveAuth(data.user, data.latestAssessment)
         }
       } catch (err) {
         console.warn('Could not load remote profile:', err.message)

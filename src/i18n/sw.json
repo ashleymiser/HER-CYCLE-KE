@@ -26,24 +26,32 @@
   },
   "assessment": {
     "intro": {
-      "eyebrow": "Toleo la majaribio \u00b7 kwa upimaji wa ndani tu",
+      "eyebrow": "Toleo la majaribio · kwa upimaji wa ndani tu",
       "title": "Dodoso la Uchunguzi la HerCycle",
-      "body": "Maswali machache kuhusu mzunguko wako na dalili zozote ulizoona. Hii inachukua takribani dakika 3 na haitambui PMOS \u2014 inakadiria uwezekano, kulingana na vigezo vya Rotterdam, na kutengeneza muhtasari unaoweza kumpelekea daktari.",
+      "body": "Maswali machache kuhusu mzunguko wako na dalili zozote ulizoona. Hii inachukua takribani dakika 3 na haitambui PMOS — inakadiria uwezekano, kulingana na vigezo vya Rotterdam, na kutengeneza muhtasari unaoweza kumpelekea daktari.",
       "cta": "Anza"
     },
     "progress": "Hatua {{current}} kati ya {{total}}",
     "sections": {
-      "1": { "label": "Sehemu A \u00b7 Historia ya Mzunguko" },
-      "2": { "label": "Sehemu B \u00b7 Dalili za Homoni za Kiume Kupita Kiasi" },
-      "3": { "label": "Sehemu C \u00b7 Vihatarishi Vingine" },
-      "4": { "label": "Sehemu D \u00b7 Muktadha" }
+      "1": {
+        "label": "Sehemu A · Historia ya Mzunguko"
+      },
+      "2": {
+        "label": "Sehemu B · Dalili za Homoni za Kiume Kupita Kiasi"
+      },
+      "3": {
+        "label": "Sehemu C · Vihatarishi Vingine"
+      },
+      "4": {
+        "label": "Sehemu D · Muktadha"
+      }
     },
     "questions": {
       "menarcheYears": {
         "title": "Ni muda gani tangu hedhi yako ya kwanza?",
         "options": {
           "<1": "Chini ya mwaka 1 uliopita",
-          "1-3": "Miaka 1\u20133 iliyopita",
+          "1-3": "Miaka 1–3 iliyopita",
           ">3": "Zaidi ya miaka 3 iliyopita"
         }
       },
@@ -51,8 +59,8 @@
         "title": "Kwa wastani, ni siku ngapi kati ya mwanzo wa hedhi moja na inayofuata?",
         "options": {
           "<21": "Chini ya siku 21",
-          "21-35": "Siku 21\u201335",
-          "36-45": "Siku 36\u201345",
+          "21-35": "Siku 21–35",
+          "36-45": "Siku 36–45",
           ">45": "Zaidi ya siku 45",
           "varies": "Inabadilika sana"
         }
@@ -61,8 +69,8 @@
         "title": "Umepata hedhi ngapi katika miezi 12 iliyopita?",
         "options": {
           "8+": "8 au zaidi",
-          "4-7": "4\u20137",
-          "1-3": "1\u20133",
+          "4-7": "4–7",
+          "1-3": "1–3",
           "none": "Hakuna"
         }
       },
@@ -80,7 +88,7 @@
       },
       "excessHair": {
         "title": "Ukuaji wa nywele usoni, kifuani, au tumboni unaokuonekana zaidi ya kawaida ya familia yako?",
-        "help": "Mifumo ya kawaida ya ukuaji wa nywele hutofautiana sana kulingana na asili \u2014 linganisha na familia yako mwenyewe, si kigezo cha jumla."
+        "help": "Mifumo ya kawaida ya ukuaji wa nywele hutofautiana sana kulingana na asili — linganisha na familia yako mwenyewe, si kigezo cha jumla."
       },
       "scalpThin": {
         "title": "Je, kuna kupungua kwa nywele au upara unaoanza kwenye kichwa?"
@@ -114,28 +122,28 @@
   "results": {
     "eyebrow": "Matokeo ya programu",
     "tier": {
-      "high": "Uwezekano wa juu zaidi \u2014 inafaa kumtembelea daktari",
-      "moderate": "Kuna dalili fulani \u2014 inafaa kufuatilia",
+      "high": "Uwezekano wa juu zaidi — inafaa kumtembelea daktari",
+      "moderate": "Kuna dalili fulani — inafaa kufuatilia",
       "low": "Hakuna dalili kubwa kwa sasa"
     },
     "criteriaFlagged": "Vigezo {{count}} kati ya 3 vya Rotterdam vimebainika",
-    "medicationCaveat": "Unatumia dawa za homoni, hivyo matokeo haya yanaweza kuwa hayana uhakika kamili \u2014 mtajie daktari jambo hili.",
+    "medicationCaveat": "Unatumia dawa za homoni, hivyo matokeo haya yanaweza kuwa hayana uhakika kamili — mtajie daktari jambo hili.",
     "criteria": {
-      "c1": "Kigezo cha 1 \u2014 Mzunguko usio wa kawaida",
-      "c2": "Kigezo cha 2 \u2014 Dalili za homoni za kiume kupita kiasi",
-      "c3": "Kigezo cha 3 \u2014 Uthibitisho wa ovari zenye vivimbe vingi"
+      "c1": "Kigezo cha 1 — Mzunguko usio wa kawaida",
+      "c2": "Kigezo cha 2 — Dalili za homoni za kiume kupita kiasi",
+      "c3": "Kigezo cha 3 — Uthibitisho wa ovari zenye vivimbe vingi"
     },
     "startOver": "Anza upya",
-    "disclaimer": "Toleo la majaribio kwa upimaji wa ndani tu \u2014 si chombo cha utambuzi.",
+    "disclaimer": "Toleo la majaribio kwa upimaji wa ndani tu — si chombo cha utambuzi.",
     "downloadPdf": "Pakua PDF",
     "sync": {
-      "saving": "Tunahifadhi matokeo yako\u2026",
+      "saving": "Tunahifadhi matokeo yako…",
       "saved": "Matokeo yamehifadhiwa kwenye akaunti yako.",
       "failed": "Hatukuweza kuhifadhi matokeo yako kwenye akaunti yako. Majibu yako bado yapo kwenye kifaa hiki.",
       "retry": "Jaribu tena"
     },
     "pdfError": "Hatukuweza kuandaa PDF yako. Tafadhali angalia mtandao wako na ujaribu tena.",
-    "preparingPdf": "Inatayarisha\u2026",
+    "preparingPdf": "Inatayarisha…",
     "print": "Chapisha",
     "pdf": {
       "criteriaHeading": "Vigezo vya Rotterdam",
@@ -144,7 +152,10 @@
     }
   },
   "landing": {
-    "nav": { "login": "Ingia", "signUp": "Jisajili" },
+    "nav": {
+      "login": "Ingia",
+      "signUp": "Jisajili"
+    },
     "hero": {
       "tape": "shajara ya afya",
       "titleLine1": "Fahamu mzunguko wako.",
@@ -154,7 +165,9 @@
       "ctaGhost": "PMOS ni nini?",
       "ctaLogin": "Ingia"
     },
-    "corkboard": { "heading": "PMOS na HerCycle Kenya" },
+    "corkboard": {
+      "heading": "PMOS na HerCycle Kenya"
+    },
     "pmosCard": {
       "eyebrow": "ni nini?",
       "title": "PMOS",
@@ -187,7 +200,7 @@
     },
     "footer": "Kwa sababu tunajali"
   },
-    "authErrors": {
+  "authErrors": {
     "network": "Hatukuweza kufikia seva. Tafadhali angalia mtandao wako na ujaribu tena.",
     "server": "Kuna hitilafu upande wetu. Tafadhali jaribu tena baada ya muda mfupi.",
     "tooMany": "Majaribio mengi mno. Tafadhali subiri kidogo kisha ujaribu tena.",
@@ -206,7 +219,11 @@
     "contactPlaceholder": "Simu",
     "submit": "Tengeneza ukurasa wangu",
     "note": "Hakuna spam",
-    "validationError": "Tafadhali ingiza jina na nambari ya simu."
+    "validationError": "Tafadhali ingiza jina na nambari ya simu.",
+    "pinLabel": "Unda PIN ya tarakimu 6",
+    "confirmPinLabel": "Rudia PIN yako",
+    "weakPin": "Tumia tarakimu 6 ambazo si rahisi kukisia.",
+    "pinMismatch": "PIN hazilingani."
   },
   "login": {
     "back": "Rudi",
@@ -219,8 +236,12 @@
     "contactPlaceholder": "Simu",
     "submit": "Ingia",
     "loading": "Tafadhali subiri...",
-    "validationError": "Tafadhali ingiza jina na nambari ya simu.",
+    "validationError": "Weka nambari ya simu na PIN ya tarakimu 6.",
     "switchPrompt": "Bado hujasajili?",
-    "switchAction": "Tengeneza ukurasa wangu"
+    "switchAction": "Tengeneza ukurasa wangu",
+    "pinLabel": "PIN ya tarakimu 6",
+    "forgotPin": "Umesahau PIN?",
+    "pinNotSet": "Kuna tatizo kwenye akaunti yako. Tafadhali wasiliana nasi: {{contact}}",
+    "forgotPinHelp": "Wasiliana nasi nasi tutakutumia maelekezo: {{contact}}"
   }
 }

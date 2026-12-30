@@ -69,7 +69,7 @@ export default function Results() {
     setSyncStatus('saving')
     try {
       const res = await api.submitAssessment(buildAssessmentPayload(answers))
-      saveAuth(user, localStorage.getItem('hercycle_token'), res.assessment)
+      saveAuth(user, res.assessment)
       try {
         localStorage.setItem(SYNC_KEY, JSON.stringify({ userId, signature }))
       } catch {

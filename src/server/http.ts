@@ -35,10 +35,20 @@ function secret() {
   return s
 }
 
-export const sign = (id: string) => jwt.sign({ sub: id }, secret(), { expiresIn: '30d' })
+const DAYS_30 = 60 * 60 * 24 * 30
+
+export const sessionCookie = (value: string, maxAge = DAYS_30) =>
+  `hc_session=${value}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${maxAge}` +
+  (process.env.NODE_ENV === 'production' ? '; Secure' : '')
+
+export function withSession(body: unknown, patientId: string, status = 200) {
+  const res = json(body, status)
+  res.headers.set('Set-Cookie', sessionCookie(jwt.sign({ sub: patientId }, secret(), { expiresIn: DAYS_30 })))
+  return res
+}
 
 export async function requirePatient(req: Request) {
-  const token = req.headers.get('authorization')?.replace(/^Bearer /, '') || ''
+  const token = /(?:^|;\s*)hc_session=([^;]+)/.exec(req.headers.get('cookie') || '')?.[1] || ''
   const key = secret()
   let id: string
   try {

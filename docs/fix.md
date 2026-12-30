@@ -39,14 +39,14 @@ Anyone who knows a girl's name and number can log in and read her health data. U
 
 **Decision (Dec 2026): PIN, not SMS OTP.**
 
-- [ ] Phone + PIN login (proposed: 6 digits); reject obvious PINs such as `123456`
-- [ ] Store only a salted slow hash (argon2 or bcrypt), never the PIN
-- [ ] Lock or delay per account after repeated failures (see item 18)
+- [x] Phone + PIN login (proposed: 6 digits); reject obvious PINs such as `123456`
+- [x] Store only a salted slow hash (argon2 or bcrypt), never the PIN
+- [x] Lock or delay per account after repeated failures (see item 18)
 
 **Interim handling (decided Dec 2026): starting with test data.**
 
-- [ ] Existing accounts without a PIN: show an error toast asking the user to contact us; do not let them set a PIN from the app
-- [ ] Forgotten PIN: same route (contact us, we send instructions)
+- [x] Existing accounts without a PIN: show an error toast asking the user to contact us; do not let them set a PIN from the app
+- [x] Forgotten PIN: same route (contact us, we send instructions)
 - [ ] Add the contact detail shown in the toast (**needed**), in English and Kiswahili
 - [ ] **TODO (later):** self-service recovery for real users, covering existing accounts and forgotten PINs, with identity verification so name + phone alone is not enough
 - [ ] **TODO (before real users):** write the steps we follow to verify someone who contacts us, including guardian involvement for minors
@@ -218,7 +218,7 @@ If A is logged in and B logs in with no earlier assessment, A's answers stay and
 - [x] Frontend on Next.js (App Router, TypeScript; `strict` still off)
 - [x] Express routes become route handlers
 - [ ] Turn on TypeScript `strict`
-- [ ] Token in an httpOnly, Secure, SameSite cookie (resolves item 4)
+- [x] Token in an httpOnly, Secure, SameSite cookie (resolves item 4)
 - [ ] Apply the fixes above during the move
 
 ---

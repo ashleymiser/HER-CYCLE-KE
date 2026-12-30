@@ -6,11 +6,10 @@ import { useRouter } from 'next/navigation'
 import { useLanguage } from '../context/LanguageContext'
 import { useAuth } from '../context/AuthContext'
 import { useAssessment } from '../context/AssessmentContext'
+import { isPinFormat, isWeakPin } from '../utils/pin'
 import { api } from '../services/api'
 import { authErrorKey } from '../utils/authErrors'
 import styles from '../styles/scrapbook.module.css'
-
-const SAVED_PROFILES_KEY = 'hercycle_saved_profiles'
 
 export default function Signup() {
   const { t, language } = useLanguage()
@@ -20,6 +19,8 @@ export default function Signup() {
 
   const [name, setName] = useState('')
   const [contact, setContact] = useState('')
+  const [pin, setPin] = useState('')
+  const [confirm, setConfirm] = useState('')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState(null)
 
@@ -35,32 +36,30 @@ export default function Signup() {
       return
     }
 
+    if (!isPinFormat(pin) || isWeakPin(pin)) {
+      setError(t('signup.weakPin'))
+      return
+    }
+    if (pin !== confirm) {
+      setError(t('signup.pinMismatch'))
+      return
+    }
+
     setLoading(true)
 
     try {
       const data = await api.register({
         fullName: cleanName,
         phoneNumber: cleanContact,
+        pin,
         preferredLanguage: language || 'en',
       })
-
-      // Add to suggestion list for next time
-      try {
-        const existing = JSON.parse(localStorage.getItem(SAVED_PROFILES_KEY) || '[]')
-        const updated = [
-          { name: cleanName, contact: cleanContact },
-          ...existing.filter((p) => p.name.toLowerCase() !== cleanName.toLowerCase()),
-        ].slice(0, 5)
-        localStorage.setItem(SAVED_PROFILES_KEY, JSON.stringify(updated))
-      } catch {
-        // ignore
-      }
 
       if (typeof resetAnswers === 'function') {
         resetAnswers()
       }
 
-      saveAuth(data.user, data.token, null)
+      saveAuth(data.user)
       router.push('/home')
     } catch (err) {
       setError(t(authErrorKey(err, 'register')))
@@ -130,6 +129,36 @@ export default function Signup() {
               placeholder={t('signup.contactPlaceholder')}
               value={contact}
               onChange={(e) => setContact(e.target.value)}
+              disabled={loading}
+              required
+            />
+          </div>
+
+          <div className={styles.field}>
+            <label htmlFor="new-pin">{t('signup.pinLabel')}</label>
+            <input
+              id="new-pin"
+              type="password"
+              inputMode="numeric"
+              autoComplete="new-password"
+              maxLength={6}
+              value={pin}
+              onChange={(e) => setPin(e.target.value.replace(/\D/g, ''))}
+              disabled={loading}
+              required
+            />
+          </div>
+
+          <div className={styles.field}>
+            <label htmlFor="confirm-pin">{t('signup.confirmPinLabel')}</label>
+            <input
+              id="confirm-pin"
+              type="password"
+              inputMode="numeric"
+              autoComplete="new-password"
+              maxLength={6}
+              value={confirm}
+              onChange={(e) => setConfirm(e.target.value.replace(/\D/g, ''))}
               disabled={loading}
               required
             />

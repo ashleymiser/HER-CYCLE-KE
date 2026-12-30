@@ -5,6 +5,7 @@ const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || '/api';
 export class ApiError extends Error {
   status: number
   isNetworkError: boolean
+  code?: string
   constructor(message, { status = 0, isNetworkError = false } = {}) {
     super(message);
     this.name = 'ApiError';
@@ -23,9 +24,6 @@ export function setUnauthorizedHandler(fn) {
 function getHeaders(isJson = true) {
   const headers = {};
   if (isJson) headers['Content-Type'] = 'application/json';
-
-  const token = localStorage.getItem('hercycle_token');
-  if (token) headers['Authorization'] = `Bearer ${token}`;
 
   return headers;
 }
@@ -68,7 +66,9 @@ async function request(path, options, fallbackMessage, { notifyUnauthorized = tr
     if (res.status === 401 && notifyUnauthorized && unauthorizedHandler) {
       unauthorizedHandler();
     }
-    throw new ApiError(data.error || fallbackMessage, { status: res.status });
+    const error = new ApiError(data.error || fallbackMessage, { status: res.status });
+    error.code = data.code;
+    throw error;
   }
 
   return res;
@@ -88,6 +88,10 @@ export const api = {
       'Invalid credentials. Please try again.',
       { notifyUnauthorized: false }
     );
+  },
+
+  logout() {
+    return requestJson('/auth/logout', { method: 'POST' }, 'Failed to log out.');
   },
 
   // 2. Strict Register

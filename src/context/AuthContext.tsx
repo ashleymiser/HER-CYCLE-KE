@@ -15,21 +15,13 @@ export function AuthProvider({ children }) {
     }
   });
 
-  const [token, setToken] = useState(() => localStorage.getItem('hercycle_token') || null);
-
-  // If token and user exist in storage, initialize as non-blocking
-  const [loading, setLoading] = useState(() => {
-    const hasToken = localStorage.getItem('hercycle_token');
-    const hasUser = localStorage.getItem('hercycle_user');
-    return !(hasToken && hasUser);
-  });
+  const [loading, setLoading] = useState(() => !localStorage.getItem('hercycle_user'));
 
   const logout = useCallback(() => {
     setUser(null);
-    setToken(null);
+    api.logout().catch(() => {});
     localStorage.removeItem('hercycle_user');
-    localStorage.removeItem('hercycle_token');
-    localStorage.removeItem('hercycle_last_assessment');
+        localStorage.removeItem('hercycle_last_assessment');
     localStorage.removeItem('hercycle_synced_assessment');
   }, []);
 
@@ -45,8 +37,10 @@ export function AuthProvider({ children }) {
     let isMounted = true;
 
     async function verifyAndSyncSession() {
-      const activeToken = localStorage.getItem('hercycle_token');
-      if (!activeToken) {
+      // Clear what the old name + phone login left behind.
+      localStorage.removeItem('hercycle_token');
+      localStorage.removeItem('hercycle_saved_profiles');
+      if (!localStorage.getItem('hercycle_user')) {
         if (isMounted) setLoading(false);
         return;
       }
@@ -79,20 +73,16 @@ export function AuthProvider({ children }) {
     };
   }, [logout]);
 
-  const saveAuth = useCallback((newUser, newToken, latestAssessment = null) => {
+  const saveAuth = useCallback((newUser, latestAssessment = null) => {
     const fullUser = {
       ...newUser,
       latestAssessment: latestAssessment || newUser?.latestAssessment || null,
     };
 
     setUser(fullUser);
-    setToken(newToken);
 
     if (fullUser) {
       localStorage.setItem('hercycle_user', JSON.stringify(fullUser));
-    }
-    if (newToken) {
-      localStorage.setItem('hercycle_token', newToken);
     }
     if (latestAssessment) {
       localStorage.setItem('hercycle_last_assessment', JSON.stringify(latestAssessment));
@@ -102,13 +92,12 @@ export function AuthProvider({ children }) {
   const value = useMemo(
     () => ({
       user,
-      token,
       loading,
       saveAuth,
       logout,
-      isAuthenticated: Boolean(token && user),
+      isAuthenticated: Boolean(user),
     }),
-    [user, token, loading, saveAuth, logout]
+    [user, loading, saveAuth, logout]
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
