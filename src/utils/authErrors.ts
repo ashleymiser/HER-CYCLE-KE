@@ -3,7 +3,7 @@
 // so every user-facing auth error is translated.
 //
 // context: 'login' | 'register'
-export function authErrorKey(err, context = 'login') {
+export function authErrorKey(err: any, context = 'login') {
   if (err?.isNetworkError) return 'authErrors.network'
 
   const status = err?.status

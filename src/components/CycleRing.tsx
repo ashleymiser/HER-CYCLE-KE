@@ -15,7 +15,7 @@ export default function CycleRing({
   color = 'var(--color-rust)',
   trackColor = 'var(--color-sand-dark)',
   children,
-}) {
+}: any) {
   const radius = (size - strokeWidth) / 2
   const circumference = 2 * Math.PI * radius
   const offset = circumference * (1 - Math.min(Math.max(progress, 0), 1))

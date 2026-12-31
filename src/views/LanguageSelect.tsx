@@ -14,7 +14,7 @@ export default function LanguageSelect() {
   const { setLanguage } = useLanguage()
   const router = useRouter()
 
-  function choose(code) {
+  function choose(code: string) {
     setLanguage(code)
     router.push('/landing')
   }

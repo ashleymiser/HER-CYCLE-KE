@@ -1,6 +1,7 @@
 'use client'
 
-import { createContext, useContext, useState, useMemo, useCallback, useEffect, useRef } from 'react'
+import type { Answers } from '@/types'
+import { createContext, useContext, useState, useMemo, useCallback, useEffect, useRef , type ReactNode } from 'react'
 import { initialAnswers } from '../utils/scoring'
 import { useAuth } from './AuthContext'
 
@@ -8,7 +9,7 @@ const STORAGE_KEY = 'hercycle-assessment-answers'
 
 const AssessmentContext = createContext<any>(null)
 
-export function AssessmentProvider({ children }) {
+export function AssessmentProvider({ children }: { children: ReactNode }) {
   const { user } = useAuth()
   const lastUserIdRef = useRef(user?.id)
 
@@ -32,6 +33,8 @@ export function AssessmentProvider({ children }) {
 
       if (historicalData && typeof historicalData === 'object' && Object.keys(historicalData).length > 0) {
         const merged = { ...initialAnswers, ...historicalData }
+        // Deliberate: load the stored answers when a different user signs in.
+        // oxlint-disable-next-line react/set-state-in-effect
         setAnswers(merged)
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(merged))
@@ -58,11 +61,11 @@ export function AssessmentProvider({ children }) {
     }
   }, [answers])
 
-  const setField = useCallback((key, value) => {
-    setAnswers((prev) => ({ ...prev, [key]: value }))
+  const setField = useCallback((key: string, value: string) => {
+    setAnswers((prev: Answers) => ({ ...prev, [key]: value }))
   }, [])
 
-  const loadHistoricalAnswers = useCallback((historicalData) => {
+  const loadHistoricalAnswers = useCallback((historicalData?: Answers | null) => {
     if (historicalData && typeof historicalData === 'object') {
       const merged = { ...initialAnswers, ...historicalData }
       setAnswers(merged)

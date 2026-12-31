@@ -26,7 +26,7 @@ export default function Signup() {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState(null)
 
-  async function handleSubmit(e) {
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
     setError(null)
 
@@ -40,11 +40,11 @@ export default function Signup() {
 
     // Read the fields from the form so this does not depend on state names.
     const form = e.currentTarget
-    if (!isValidName(form.querySelector('#name').value)) {
+    if (!isValidName(form.querySelector<HTMLInputElement>('#name')!.value)) {
       setError(t('signup.invalidName'))
       return
     }
-    if (!normalizePhone(form.querySelector('#contact').value)) {
+    if (!normalizePhone(form.querySelector<HTMLInputElement>('#contact')!.value)) {
       setError(t('signup.invalidPhone'))
       return
     }

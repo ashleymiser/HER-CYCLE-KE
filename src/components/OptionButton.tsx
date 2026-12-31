@@ -8,7 +8,7 @@ const ACCENTS = {
 }
 
 export default function OptionButton({ label, help, selected, onClick, accent = 'rust' }: any) {
-  const { border, bg } = ACCENTS[accent] || ACCENTS.rust
+  const { border, bg } = ACCENTS[accent as keyof typeof ACCENTS] || ACCENTS.rust
 
   return (
     <button

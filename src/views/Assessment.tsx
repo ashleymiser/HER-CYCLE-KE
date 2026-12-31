@@ -19,8 +19,8 @@ export default function Assessment() {
   const router = useRouter()
   const [section, setSection] = useState(1)
 
-  const fields = SECTION_FIELDS[section]
-  const accent = SECTION_ACCENT[section]
+  const fields = SECTION_FIELDS[section as keyof typeof SECTION_FIELDS]
+  const accent = SECTION_ACCENT[section as keyof typeof SECTION_ACCENT]
   const canAdvance = isSectionComplete(answers, section)
 
   function handleBack() {
@@ -66,8 +66,8 @@ export default function Assessment() {
           </div>
 
           <div className="bg-cream rounded-2xl border border-sand-dark p-6">
-            {fields.map((field) => {
-              const values = FIELD_VALUES[field]
+            {fields.map((field: string) => {
+              const values = FIELD_VALUES[field as keyof typeof FIELD_VALUES]
               const isBinary = BINARY_FIELDS.has(field)
               const help = t(`assessment.questions.${field}.help`)
 
@@ -77,7 +77,7 @@ export default function Assessment() {
                   title={t(`assessment.questions.${field}.title`)}
                   help={help.startsWith('assessment.') ? null : help}
                 >
-                  {values.map((value) => {
+                  {values.map((value: string) => {
                     const label = isBinary
                       ? t(`common.${value}`)
                       : t(`assessment.questions.${field}.options.${value}`)

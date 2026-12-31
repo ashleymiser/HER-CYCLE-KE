@@ -1,3 +1,4 @@
+import type { Answers } from '@/types'
 // Rotterdam-criteria proxy scoring.
 // NOTE: True Rotterdam criteria requires an ultrasound finding of polycystic
 // ovaries, which a self-report form can't independently verify — here,
@@ -28,14 +29,14 @@ export const SECTION_FIELDS = {
   4: ['onMedication'],
 }
 
-export function isSectionComplete(answers, sectionIndex) {
-  const fields = SECTION_FIELDS[sectionIndex]
+export function isSectionComplete(answers: Answers, sectionIndex: number) {
+  const fields = SECTION_FIELDS[sectionIndex as keyof typeof SECTION_FIELDS]
   if (!fields) return true
   return fields.every((f) => Boolean(answers[f]))
 }
 
 // Raw cycle irregularity, before any adjustment for years since menarche.
-export function isCycleIrregular(a) {
+export function isCycleIrregular(a: Answers) {
   return (
     ['<21', '36-45', '>45', 'varies'].includes(a.cycleLength) ||
     ['4-7', '1-3', 'none'].includes(a.periodsLast12) ||
@@ -43,7 +44,7 @@ export function isCycleIrregular(a) {
   )
 }
 
-export function scoreAssessment(a) {
+export function scoreAssessment(a: Answers) {
   const irregular = isCycleIrregular(a)
 
   let c1 = false
@@ -91,7 +92,7 @@ export function scoreAssessment(a) {
 // answers are still sent as rawQuestionnaireData (that is what gets
 // restored on login), and the computed score is sent alongside so the
 // backend and PDF never have to re-derive the tier differently.
-export function buildAssessmentPayload(answers, score = scoreAssessment(answers)) {
+export function buildAssessmentPayload(answers: Answers, score = scoreAssessment(answers)) {
   const a = answers || {}
   return {
     // Raw irregularity (not the menarche-adjusted c1 criterion).

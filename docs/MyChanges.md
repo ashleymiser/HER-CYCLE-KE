@@ -185,3 +185,8 @@ Documentation only; no code changed.
 
 ## Change 15: Automated tests and CI (items 11, 35)
 Vitest 5 with 26 tests in `tests/`: scoring, phone, name and PIN rules, matching translation keys, and register, login, logout and lockout against a throwaway local database. `.github/workflows/ci.yml` runs lint, tests and build. Scoring tests record current behaviour, not clinically approved behaviour.
+
+---
+
+## Change 16: TypeScript strict and lint warnings (item 36)
+`strict` is on, with shared types in `src/types.ts`. `useUnknownInCatchVariables` is off, and contexts and some props are still `any`. All lint warnings cleared: unused variables removed, a missing effect dependency added, one deliberate effect update annotated, and the fast-refresh rule switched off for `src/context` and `src/app`.

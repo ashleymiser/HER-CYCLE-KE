@@ -222,7 +222,7 @@ At the time of the audit, `npm audit` showed 5 in the frontend (1 critical, 3 hi
 ## Next.js conversion
 - [x] Frontend on Next.js (App Router, TypeScript; `strict` still off)
 - [x] Express routes become route handlers
-- [ ] Turn on TypeScript `strict`
+- [x] Turn on TypeScript `strict` *(catch variables stay loosely typed; contexts and some props are still `any`)*
 - [x] Token in an httpOnly, Secure, SameSite cookie (resolves item 4)
 - [x] Apply the fixes above during the move *(move is done; what remains is tracked in the items above)*
 
@@ -308,6 +308,14 @@ The text stays on the page for now. Each spot in `src/views/Landing.tsx` has a `
 - [x] Tests for scoring, form rules, translation keys, and accounts and sessions; CI workflow
 - [ ] Update the scoring tests after clinical review (items 13 and 14): two of them record known issues
 - [ ] Browser tests for signup, questionnaire and results
+
+---
+
+## Type safety
+
+### 36. Remaining loose types (P2)
+- [ ] Replace `any` on the three contexts and on component props with real types
+- [ ] Turn `useUnknownInCatchVariables` back on
 
 ---
 

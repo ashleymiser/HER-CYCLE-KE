@@ -1,5 +1,6 @@
 'use client'
 
+import type { Assessment } from '@/types'
 import { useEffect, useState } from 'react'
 import { scoreAssessment } from '../utils/scoring'
 import { useRouter } from 'next/navigation'
@@ -10,12 +11,12 @@ import CycleRing from '../components/CycleRing'
 import LanguageSwitcher from '../components/LanguageSwitcher'
 
 export default function Home() {
-  const { t, language } = useLanguage()
+  const { t } = useLanguage()
   const { user: authUser, saveAuth, logout } = useAuth()
   const router = useRouter()
 
   const [patient, setPatient] = useState(authUser || null)
-  const [latestAssessment, setLatestAssessment] = useState(null)
+  const [latestAssessment, setLatestAssessment] = useState<Assessment | null>(null)
 
   useEffect(() => {
     let isMounted = true
@@ -38,7 +39,7 @@ export default function Home() {
     return () => {
       isMounted = false
     }
-  }, [])
+  }, [saveAuth])
 
   function handleLogout() {
     logout()

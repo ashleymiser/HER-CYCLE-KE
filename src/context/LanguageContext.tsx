@@ -1,6 +1,6 @@
 'use client'
 
-import { createContext, useContext, useState, useEffect, useMemo, useCallback } from 'react'
+import { createContext, useContext, useState, useEffect, useMemo, useCallback , type ReactNode } from 'react'
 import en from '../i18n/en.json'
 import sw from '../i18n/sw.json'
 
@@ -12,7 +12,7 @@ const LanguageContext = createContext<any>(null)
 // In-memory key path cache to eliminate split-reduce overhead during renders
 const pathCache = new Map()
 
-function getFromPath(obj, path) {
+function getFromPath(obj: any, path: string) {
   if (!obj) return undefined
   const cacheKey = path
 
@@ -29,12 +29,12 @@ function getFromPath(obj, path) {
   return curr
 }
 
-function interpolate(str, vars) {
+function interpolate(str: string, vars?: Record<string, any>) {
   if (!vars || typeof str !== 'string') return str
   return str.replace(/\{\{(\w+)\}\}/g, (_, key) => (key in vars ? vars[key] : `{{${key}}}`))
 }
 
-export function LanguageProvider({ children }) {
+export function LanguageProvider({ children }: { children: ReactNode }) {
   const [language, setLanguageState] = useState(() => {
     try {
       return localStorage.getItem(STORAGE_KEY) || null
@@ -43,7 +43,7 @@ export function LanguageProvider({ children }) {
     }
   })
 
-  const setLanguage = useCallback((lang) => {
+  const setLanguage = useCallback((lang: string) => {
     try {
       localStorage.setItem(STORAGE_KEY, lang)
     } catch {
@@ -60,7 +60,7 @@ export function LanguageProvider({ children }) {
   const t = useCallback(
     (path: string, vars?: any) => {
       const activeLang = language || 'en'
-      const dict = DICTIONARIES[activeLang] || DICTIONARIES.en
+      const dict = DICTIONARIES[activeLang as keyof typeof DICTIONARIES] || DICTIONARIES.en
       const value = getFromPath(dict, path)
       if (value === undefined) return path
       return interpolate(value, vars)

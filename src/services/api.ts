@@ -6,7 +6,7 @@ export class ApiError extends Error {
   status: number
   isNetworkError: boolean
   code?: string
-  constructor(message, { status = 0, isNetworkError = false } = {}) {
+  constructor(message: string, { status = 0, isNetworkError = false } = {}) {
     super(message);
     this.name = 'ApiError';
     this.status = status;
@@ -16,20 +16,20 @@ export class ApiError extends Error {
 
 // AuthContext registers a callback here so any authenticated request that
 // comes back 401 (expired or revoked token) logs the user out centrally.
-let unauthorizedHandler = null;
-export function setUnauthorizedHandler(fn) {
+let unauthorizedHandler: (() => void) | null = null;
+export function setUnauthorizedHandler(fn: (() => void) | null) {
   unauthorizedHandler = typeof fn === 'function' ? fn : null;
 }
 
 function getHeaders(isJson = true) {
-  const headers = {};
+  const headers: Record<string, string> = {};
   if (isJson) headers['Content-Type'] = 'application/json';
 
   return headers;
 }
 
 // Resilient network fetcher with automated retry on transient failures
-async function resilientFetch(url, options: RequestInit = {}, retries = options.method === 'POST' ? 0 : 2, delay = 350) {
+async function resilientFetch(url: string, options: RequestInit = {}, retries = options.method === 'POST' ? 0 : 2, delay = 350) {
   try {
     const res = await fetch(url, options);
     // Don't retry on client credential errors (400, 401, 409)
@@ -51,7 +51,7 @@ async function resilientFetch(url, options: RequestInit = {}, retries = options.
 // throws an ApiError (with `status`) on any failure.
 // `notifyUnauthorized: false` is used by login/register, where a 401 means
 // "wrong credentials", not "your session expired".
-async function request(path, options, fallbackMessage, { notifyUnauthorized = true } = {}) {
+async function request(path: string, options: RequestInit, fallbackMessage: string, { notifyUnauthorized = true } = {}) {
   let res;
   try {
     res = await resilientFetch(`${API_BASE_URL}${path}`, options);
@@ -74,14 +74,14 @@ async function request(path, options, fallbackMessage, { notifyUnauthorized = tr
   return res;
 }
 
-async function requestJson(path, options, fallbackMessage, flags?: any) {
+async function requestJson(path: string, options: RequestInit, fallbackMessage: string, flags?: any) {
   const res = await request(path, options, fallbackMessage, flags);
   return res.json().catch(() => ({}));
 }
 
 export const api = {
   // 1. Strict Login
-  login(payload) {
+  login(payload: object) {
     return requestJson(
       '/auth/login',
       { method: 'POST', headers: getHeaders(true), body: JSON.stringify(payload) },
@@ -95,7 +95,7 @@ export const api = {
   },
 
   // 2. Strict Register
-  register(payload) {
+  register(payload: object) {
     return requestJson(
       '/auth/register',
       { method: 'POST', headers: getHeaders(true), body: JSON.stringify(payload) },
@@ -114,7 +114,7 @@ export const api = {
   },
 
   // 4. Submit Assessment
-  submitAssessment(assessmentPayload) {
+  submitAssessment(assessmentPayload: object) {
     return requestJson(
       '/assessments',
       { method: 'POST', headers: getHeaders(true), body: JSON.stringify(assessmentPayload) },

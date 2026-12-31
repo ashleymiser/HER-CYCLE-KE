@@ -57,7 +57,7 @@ export async function requirePatient(req: Request) {
   } catch {
     throw new HttpError(401, '401 unauthorized')
   }
-  const patient = (await query('SELECT * FROM patients WHERE id = ?', [claims.sub])).rows[0]
+  const patient = (await query('SELECT * FROM patients WHERE id = ?', [claims.sub!])).rows[0]
   // Logging out raises session_version, which cancels every older cookie.
   if (!patient || claims.v !== patient.session_version) throw new HttpError(401, '401 unauthorized')
   return patient

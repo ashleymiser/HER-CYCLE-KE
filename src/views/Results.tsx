@@ -1,5 +1,6 @@
 'use client'
 
+import type { Answers } from '@/types'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { AlertTriangle, CheckCircle2, Loader2, MinusCircle, RotateCcw } from 'lucide-react'
@@ -27,19 +28,19 @@ const SYNC_KEY = 'hercycle_synced_assessment'
 const ANSWER_KEYS = Object.keys(initialAnswers)
 
 // Stable fingerprint of the questionnaire answers (key order independent).
-function answersSignature(a) {
+function answersSignature(a: Answers) {
   return JSON.stringify(ANSWER_KEYS.map((k) => a?.[k] ?? ''))
 }
 
 function readSynced() {
   try {
-    return JSON.parse(localStorage.getItem(SYNC_KEY))
+    return JSON.parse(localStorage.getItem(SYNC_KEY) || 'null')
   } catch {
     return null
   }
 }
 
-function isQuestionnaireComplete(answers) {
+function isQuestionnaireComplete(answers: Answers) {
   return Object.keys(SECTION_FIELDS).every((section) => isSectionComplete(answers || {}, Number(section)))
 }
 
@@ -48,7 +49,7 @@ export default function Results() {
   const { answers, resetAnswers } = useAssessment()
   const { user, saveAuth } = useAuth()
   const router = useRouter()
-  const inFlightRef = useRef(null)
+  const inFlightRef = useRef<string | null>(null)
   // 'idle' | 'saving' | 'saved' | 'error'
   const [syncStatus, setSyncStatus] = useState('idle')
 
@@ -106,7 +107,7 @@ export default function Results() {
   // Safely score assessment without crashing on partial/missing keys
   const score = scoreAssessment(answers || {})
   const { c1, c2, c3, flagCount = 0, tier = 'low', medicationCaveat } = score || {}
-  const accent = TIER_ACCENT[tier] || TIER_ACCENT.low
+  const accent = TIER_ACCENT[tier as keyof typeof TIER_ACCENT] || TIER_ACCENT.low
 
   function handleStartOver() {
     resetAnswers()

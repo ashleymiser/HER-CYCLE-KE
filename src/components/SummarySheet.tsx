@@ -5,13 +5,13 @@ import { Printer, Download, Check, Loader2 } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 import { api } from '../services/api'
 
-export default function SummarySheet({ t, language, answers, score }: any) {
+export default function SummarySheet({ t, language, score }: any) {
   const { user } = useAuth()
   const [downloaded, setDownloaded] = useState(false)
   const [isPrinting, setIsPrinting] = useState(false)
   const [actionError, setActionError] = useState('')
-  const cachedBlobUrlRef = useRef(null)
-  const printIframeRef = useRef(null)
+  const cachedBlobUrlRef = useRef<string | null>(null)
+  const printIframeRef = useRef<HTMLIFrameElement | null>(null)
 
   const patientName = user?.fullName || t('sheet.patient')
   const patientPhone = user?.phoneNumber || ''
@@ -41,7 +41,7 @@ export default function SummarySheet({ t, language, answers, score }: any) {
       try {
         const blob = await api.fetchDoctorReportBlob(activeLang)
         if (!isCancelled && blob) {
-          const blobUrl = URL.createObjectURL(blob)
+          const blobUrl = URL.createObjectURL(blob!)
           cachedBlobUrlRef.current = blobUrl
 
           // Preload hidden iframe with the localized PDF stream
@@ -124,7 +124,7 @@ export default function SummarySheet({ t, language, answers, score }: any) {
         ? null 
         : await api.fetchDoctorReportBlob(activeLang)
       
-      const blobUrl = cachedBlobUrlRef.current || URL.createObjectURL(blob)
+      const blobUrl = cachedBlobUrlRef.current || URL.createObjectURL(blob!)
 
       const tempIframe = document.createElement('iframe')
       tempIframe.style.position = 'fixed'
@@ -139,8 +139,8 @@ export default function SummarySheet({ t, language, answers, score }: any) {
 
       tempIframe.onload = () => {
         setTimeout(() => {
-          tempIframe.contentWindow.focus()
-          tempIframe.contentWindow.print()
+          tempIframe.contentWindow!.focus()
+          tempIframe.contentWindow!.print()
           setIsPrinting(false)
         }, 300)
       }

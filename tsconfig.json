@@ -6,7 +6,8 @@
       "dom.iterable",
       "esnext"
     ],
-    "strict": false,
+    "strict": true,
+    "useUnknownInCatchVariables": false,
     "noEmit": true,
     "module": "esnext",
     "moduleResolution": "bundler",
@@ -26,8 +27,7 @@
         "./src/*"
       ]
     },
-    "allowJs": true,
-    "strictNullChecks": false
+    "allowJs": true
   },
   "include": [
     "next-env.d.ts",

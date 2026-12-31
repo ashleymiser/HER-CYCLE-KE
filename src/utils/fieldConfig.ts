@@ -42,7 +42,7 @@ export const BINARY_FIELDS = new Set([
 // Translates a stored answer value (e.g. "36-45", "yes") into its display
 // label. Shared by the on-screen question options and the PDF export so
 // they can never drift apart.
-export function fieldLabel(t, field, value) {
+export function fieldLabel(t: (key: string) => string, field: string, value: string) {
   if (!value) return ''
   if (BINARY_FIELDS.has(field)) return t(`common.${value}`)
   return t(`assessment.questions.${field}.options.${value}`)

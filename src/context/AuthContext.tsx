@@ -1,11 +1,12 @@
 'use client'
 
-import { createContext, useContext, useState, useEffect, useCallback, useMemo } from 'react';
+import type { User, Assessment } from '@/types'
+import { createContext, useContext, useState, useEffect, useCallback, useMemo , type ReactNode } from 'react';
 import { api, setUnauthorizedHandler } from '../services/api';
 
 const AuthContext = createContext<any>(null);
 
-export function AuthProvider({ children }) {
+export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState(() => {
     try {
       const saved = localStorage.getItem('hercycle_user');
@@ -74,7 +75,7 @@ export function AuthProvider({ children }) {
     };
   }, [logout]);
 
-  const saveAuth = useCallback((newUser, latestAssessment = null) => {
+  const saveAuth = useCallback((newUser: User, latestAssessment: Assessment | null = null) => {
     const fullUser = {
       ...newUser,
       latestAssessment: latestAssessment || newUser?.latestAssessment || null,
