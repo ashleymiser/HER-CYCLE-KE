@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation'
 import { useLanguage } from '../context/LanguageContext'
 import { useAuth } from '../context/AuthContext'
 import { useAssessment } from '../context/AssessmentContext'
+import { isValidName, normalizePhone } from '../utils/phone'
 import { isPinFormat, isWeakPin } from '../utils/pin'
 import { api } from '../services/api'
 import { authErrorKey } from '../utils/authErrors'
@@ -19,6 +20,7 @@ export default function Signup() {
 
   const [name, setName] = useState('')
   const [contact, setContact] = useState('')
+  const [taken, setTaken] = useState(false)
   const [pin, setPin] = useState('')
   const [confirm, setConfirm] = useState('')
   const [loading, setLoading] = useState(false)
@@ -36,6 +38,16 @@ export default function Signup() {
       return
     }
 
+    // Read the fields from the form so this does not depend on state names.
+    const form = e.currentTarget
+    if (!isValidName(form.querySelector('#name').value)) {
+      setError(t('signup.invalidName'))
+      return
+    }
+    if (!normalizePhone(form.querySelector('#contact').value)) {
+      setError(t('signup.invalidPhone'))
+      return
+    }
     if (!isPinFormat(pin) || isWeakPin(pin)) {
       setError(t('signup.weakPin'))
       return
@@ -45,6 +57,7 @@ export default function Signup() {
       return
     }
 
+    setTaken(false)
     setLoading(true)
 
     try {
@@ -62,6 +75,7 @@ export default function Signup() {
       saveAuth(data.user)
       router.push('/home')
     } catch (err) {
+      setTaken(err.status === 409)
       setError(t(authErrorKey(err, 'register')))
     } finally {
       setLoading(false)
@@ -164,6 +178,12 @@ export default function Signup() {
               required
             />
           </div>
+
+          {taken && (
+            <Link href="/login" className={`${styles.journalLink} mb-3 block text-sm`}>
+              {t('signup.goToLogin')}
+            </Link>
+          )}
 
           <button type="submit" className={styles.journalSubmit} disabled={loading}>
             {t('signup.submit')}

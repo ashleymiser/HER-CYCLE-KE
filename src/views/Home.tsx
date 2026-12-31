@@ -45,8 +45,7 @@ export default function Home() {
     router.push('/signup')
   }
 
-  // Greeting switches dynamically between "Welcome" (en) and "Karibu" (sw)
-  const greetingPrefix = language === 'sw' ? 'Karibu' : 'Welcome'
+  const greetingPrefix = t('home.greeting')
 
   return (
     <div className="min-h-screen bg-sand flex flex-col">
@@ -70,7 +69,7 @@ export default function Home() {
               onClick={handleLogout}
               className="text-xs text-rust hover:text-plum font-medium underline transition-colors"
             >
-              {language === 'sw' ? 'Toka' : 'Log out'}
+              {t('home.logout')}
             </button>
           )}
         </div>
@@ -80,7 +79,7 @@ export default function Home() {
         <div className="max-w-md w-full">
           <div className="flex justify-center mb-4">
             <CycleRing progress={0.7} segments={4} size={88} strokeWidth={6}>
-              <span className="font-display text-sm text-plum">PCOS</span>
+              <span className="font-display text-sm text-plum">PMOS</span>
             </CycleRing>
           </div>
 
@@ -97,7 +96,7 @@ export default function Home() {
           {latestAssessment?.raw_questionnaire_data && (
             <div className="bg-cream border border-sand-dark rounded-2xl p-4 mb-6 text-left">
               <p className="text-xs uppercase tracking-wider font-mono text-plum-light">
-                {language === 'sw' ? 'Tathmini Iliyopita' : 'Previous Screening'}
+                {t('home.previous')}
               </p>
               <p className="text-sm font-semibold text-plum mt-1">
                 {t(`results.tier.${scoreAssessment(latestAssessment.raw_questionnaire_data).tier}`)}
@@ -114,7 +113,7 @@ export default function Home() {
                        hover:bg-plum-light transition-colors
                        focus:outline-none focus:ring-2 focus:ring-rust focus:ring-offset-2 focus:ring-offset-sand shadow-sm"
           >
-            {latestAssessment ? (language === 'sw' ? 'Fanya Tathmini Upya' : 'Retake Assessment') : t('home.cta')}
+            {latestAssessment ? t('home.retake') : t('home.cta')}
           </button>
 
           <p className="text-xs text-plum-light mt-6 max-w-xs mx-auto">

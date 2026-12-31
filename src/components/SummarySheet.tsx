@@ -13,7 +13,7 @@ export default function SummarySheet({ t, language, answers, score }: any) {
   const cachedBlobUrlRef = useRef(null)
   const printIframeRef = useRef(null)
 
-  const patientName = user?.fullName || 'Patient'
+  const patientName = user?.fullName || t('sheet.patient')
   const patientPhone = user?.phoneNumber || ''
 
   const tier = score?.tier || 'low'
@@ -156,7 +156,7 @@ export default function SummarySheet({ t, language, answers, score }: any) {
       {/* 1. PATIENT INFORMATION */}
       <div className="mb-4">
         <p className="font-mono text-[11px] tracking-[0.15em] text-[#6F665F] uppercase mb-1">
-          {activeLang === 'sw' ? 'TAARIFA ZA MGONJWA' : 'PATIENT INFORMATION'}
+          {t('sheet.patientInfo')}
         </p>
         <h2 className="text-xl font-bold text-[#2D1527]">{patientName}</h2>
         {patientPhone && (
@@ -169,34 +169,28 @@ export default function SummarySheet({ t, language, answers, score }: any) {
       {/* 2. ROTTERDAM EVALUATION */}
       <div className="mb-4">
         <p className="text-[15px] font-semibold text-[#2D1527]">
-          {activeLang === 'sw' ? 'Tathmini ya Rotterdam:' : 'Rotterdam Evaluation:'}{' '}
+          {t('sheet.evaluation')}{' '}
           <span className="text-[#9C4A2D] font-bold">{tierLabel}</span>
         </p>
         <p className="text-sm text-[#736B66] mt-0.5">
-          {activeLang === 'sw'
-            ? `${flagCount} kati ya vigezo 3 vya Rotterdam vimeonekana.`
-            : `${flagCount} of 3 Rotterdam criteria flagged.`}
+          {t('sheet.flagged', { count: flagCount })}
         </p>
       </div>
 
       {/* 3. MEDICATION CAVEAT */}
       {medicationCaveat && (
         <div className="bg-[#FBF0D9] border border-[#F3DFC1] text-[#8C6B2D] rounded-xl p-3 text-xs mb-4 leading-relaxed">
-          {activeLang === 'sw'
-            ? 'Uko kwenye dawa za homoni, kwa hivyo matokeo haya yanaweza yasiwe thabiti.'
-            : "You're on hormonal medication, so these results may be less reliable."}
+          {t('sheet.medication')}
         </div>
       )}
 
       {/* 4. RECOMMENDED GYNECOLOGISTS */}
       <div className="bg-[#F5EFE6] border border-[#E8DFC8] rounded-xl p-4 mb-6">
         <p className="font-mono text-[11px] tracking-[0.12em] font-bold text-[#2D1527] uppercase mb-1">
-          {activeLang === 'sw' ? 'MADAKTARI WA WANAWAKE WANAOPENDEKEZWA' : 'RECOMMENDED GYNECOLOGISTS'}
+          {t('sheet.doctorsTitle')}
         </p>
         <p className="text-xs italic text-[#736B66] leading-relaxed">
-          {activeLang === 'sw'
-            ? 'Mawasiliano ya madaktari bingwa wa wanawake na vituo vya rufaa vitapatikana hivi karibuni.'
-            : 'Verified gynecologist contacts and partner referral clinics will be available soon.'}
+          {t('sheet.doctorsBody')}
         </p>
       </div>
 
@@ -213,16 +207,16 @@ export default function SummarySheet({ t, language, answers, score }: any) {
             <Download size={18} />
           )}
           {downloaded
-            ? (activeLang === 'sw' ? 'Imepakuliwa' : 'Downloaded')
-            : (activeLang === 'sw' ? 'Pakua PDF' : 'Download PDF')}
+            ? (t('sheet.downloaded'))
+            : (t('sheet.download'))}
         </button>
 
         <button
           type="button"
           onClick={handlePrint}
           disabled={isPrinting}
-          title={activeLang === 'sw' ? 'Chapisha Muhtasari' : 'Print Summary'}
-          aria-label="Print summary sheet"
+          title={t('sheet.print')}
+          aria-label={t('sheet.print')}
           className="bg-[#F5EFE6] hover:bg-[#EBE3D5] active:scale-[0.97] text-[#2D1527] border border-[#E0D7CA] p-3.5 rounded-xl transition-all flex items-center justify-center cursor-pointer disabled:opacity-50"
         >
           {isPrinting ? <Loader2 size={18} className="animate-spin" /> : <Printer size={18} />}

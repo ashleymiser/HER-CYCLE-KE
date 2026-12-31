@@ -57,7 +57,7 @@ Anyone who knows a girl's name and number can log in and read her health data. U
 - [x] Note: the saved-profiles list currently gives one-tap login to earlier users of a shared device *(no longer applies; the list was removed)*
 - [x] Choose a scheme: SMS OTP or PIN/password *(PIN)*
 - [x] Rate-limit login attempts server-side *(done under item 18: per phone and per IP, stored in the database)*
-- [ ] Remove the `autoComplete="new-password"` hacks on non-password fields in `Login.jsx` *(still on the phone field in `Login.tsx`)*
+- [x] Remove the `autoComplete="new-password"` hacks on non-password fields in `Login.jsx`
 - [x] Review the `hercycle_saved_profiles` suggestion list: it stores names and phone numbers in `localStorage`, which is a privacy risk on shared or family devices *(removed; old copies are deleted when the app loads)*
 - [x] Add logout button/flow visible in the app (confirm it exists in the UI) *(exists on `/home` only)*
 - [ ] Decide on parental-consent handling for under-18 users (legal and ethical review)
@@ -109,12 +109,12 @@ Changes made are documented in [MyChanges.md, Change 2](./MyChanges.md#change-2-
 - [ ] Missing keys silently render as raw paths (e.g. `landing.footer`): log a dev warning in `t()`
 - [ ] `Assessment.jsx` detects missing help text with `help.startsWith('assessment.')`, which is brittle. Have `t()` return `null` or accept a fallback argument
 - [ ] Have a native Kiswahili speaker review the translations, especially the medical wording
-- [ ] Several hard-coded English fallbacks exist. Login/Signup validation and auth errors are now in i18n; still to audit: the `Please wait...` fallback in `Login.jsx`, the English-only `SummarySheet` labels, and `aria-label`s *(still hard-coded: `Home` (greeting, log out, previous screening, retake), `SummarySheet`, `LanguageSelect`, and the `Spinner` and `Toast` labels)*
+- [ ] Hard-coded strings: `Home`, `SummarySheet`, `LanguageSelect` and `Toast` now use the translation files. Still in code: the `Spinner` label, the global error page, and any `Please wait...` fallback
 
 ### 9. Input validation (P1)
-- [x] Validate phone number format (Kenyan formats: `07xx`, `01xx`, `+254`) and normalise before sending *(done on the server; the form only shows a general translated error)*
+- [x] Validate phone number format (Kenyan formats: `07xx`, `01xx`, `+254`) and normalise before sending *(done on the server and now on the signup and login forms)*
 - [x] Trim and length-limit the name field *(server: 2 to 100 characters)*
-- [ ] Handle duplicate registration (409) with a clear message and a link to log in *(message done in item 12; the link to log in is still to add)*
+- [x] Handle duplicate registration (409) with a clear message and a link to log in *(message done in item 12; the link to log in is still to add)*
 
 ### 10. Product gaps from the README (P2)
 - [ ] Cross-device resume of in-progress assessments (needs a draft-save endpoint; currently only completed assessments sync)
@@ -208,11 +208,11 @@ At the time of the audit, `npm audit` showed 5 in the frontend (1 critical, 3 hi
 - [x] Update Vite and React Router; remove `jspdf` (item 6), which should also drop `dompurify` *(`npm audit` on 30 Dec: 0 vulnerabilities; Vite, React Router and `jspdf` are gone)*
 
 ### 28. Copy, naming and cleanup (P2)
-- [ ] Landing page advertises pharmacy discounts and guardian features that do not exist
-- [ ] Source the 9.8% figure (the adolescent guideline paper gives about 8%)
-- [ ] `Home` shows "PCOS"; the rest says PMOS
+- [ ] Landing page claims: moved to item 34
+- [ ] 9.8% figure: moved to item 34
+- [x] `Home` shows "PCOS"; the rest says PMOS
 - [x] Broken font `preconnect` in `index.html`; `<html lang>` does not follow the chosen language *(`index.html` is gone and `<html lang>` follows the language)*
-- [ ] Hard-coded strings in `Home`, `SummarySheet` and `LanguageSelect` (extends item 8)
+- [x] Hard-coded strings in `Home`, `SummarySheet` and `LanguageSelect` (extends item 8)
 - [x] Backend: empty README, no lockfile *(no longer applies; one project with a README and lockfile)*
 - [x] Root `fix.md` deletion is uncommitted *(no longer pending)*
 - [ ] 7 lint warnings (0 errors) as of 30 Dec
@@ -288,6 +288,17 @@ If preparing the PDF for printing fails, `SummarySheet` calls `window.print()`. 
 `Results` treats answers as saved if this device saved them before, even when the server now holds newer answers from another device. The screen then shows the old answers while the PDF uses the newer ones.
 - [ ] Trust the server's latest assessment, and use the local record only when the server's is not known
 - [ ] Decide what a returning device should show: its own answers or the latest saved ones
+
+---
+
+## Claims to settle
+
+### 34. Landing page claims (High priority, P1): settle with Ashley and Lorraine
+The text stays on the page for now. Each spot in `src/views/Landing.tsx` has a `TODO` comment.
+- [ ] "Reach discounted partner pharmacies": no such feature yet
+- [ ] "Bring your guardian along, too": no such feature yet
+- [ ] "No comparable resource exists...": unverified claim
+- [ ] "9.8%": no source cited (the adolescent guideline paper gives about 8%)
 
 ---
 

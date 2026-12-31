@@ -1,7 +1,8 @@
 {
   "common": {
     "yes": "Ndiyo",
-    "no": "Hapana"
+    "no": "Hapana",
+    "close": "Funga"
   },
   "languageSelect": {
     "eyebrow": "HerCycle Kenya",
@@ -9,7 +10,8 @@
     "subtitle": "Unaweza kubadilisha wakati wowote juu ya skrini.",
     "english": "Kiingereza",
     "swahili": "Kiswahili",
-    "continue": "Endelea"
+    "continue": "Endelea",
+    "hint": "Unaweza kubadilisha lugha wakati wowote juu ya skrini."
   },
   "nav": {
     "back": "Rudi",
@@ -22,7 +24,11 @@
     "title": "Elewa mzunguko wako. Jiandae kwa daktari wako.",
     "body": "Jibu maswali machache kuhusu mzunguko wako, dalili, na historia ya afya. Tutakokotoa alama yako binafsi ya hatari ya PMOS na kutengeneza muhtasari wa kumpelekea daktari wako wa uzazi.",
     "disclaimer": "Chombo hiki hakitambui PMOS. Ni hatua ya kwanza ya mazungumzo na daktari wako.",
-    "cta": "Anza tathmini"
+    "cta": "Anza tathmini",
+    "greeting": "Karibu",
+    "logout": "Toka",
+    "previous": "Tathmini Iliyopita",
+    "retake": "Fanya Tathmini Upya"
   },
   "assessment": {
     "intro": {
@@ -223,7 +229,10 @@
     "pinLabel": "Unda PIN ya tarakimu 6",
     "confirmPinLabel": "Rudia PIN yako",
     "weakPin": "Tumia tarakimu 6 ambazo si rahisi kukisia.",
-    "pinMismatch": "PIN hazilingani."
+    "pinMismatch": "PIN hazilingani.",
+    "invalidName": "Weka jina lako (herufi 2 hadi 100).",
+    "invalidPhone": "Weka nambari ya simu ya Kenya, kama 0712 345 678.",
+    "goToLogin": "Ingia badala yake"
   },
   "login": {
     "back": "Rudi",
@@ -242,7 +251,8 @@
     "pinLabel": "PIN ya tarakimu 6",
     "forgotPin": "Umesahau PIN?",
     "pinNotSet": "Kuna tatizo kwenye akaunti yako. Tafadhali wasiliana nasi: {{contact}}",
-    "forgotPinHelp": "Wasiliana nasi nasi tutakutumia maelekezo: {{contact}}"
+    "forgotPinHelp": "Wasiliana nasi nasi tutakutumia maelekezo: {{contact}}",
+    "invalidPhone": "Weka nambari ya simu ya Kenya, kama 0712 345 678."
   },
   "a11y": {
     "assessment": "Maswali ya afya"
@@ -254,5 +264,17 @@
     "home": "Rudi mwanzo",
     "notFoundTitle": "Ukurasa haupatikani",
     "notFoundBody": "Ukurasa huu haupo au umehamishwa."
+  },
+  "sheet": {
+    "patientInfo": "TAARIFA ZA MGONJWA",
+    "evaluation": "Tathmini ya Rotterdam:",
+    "medication": "Uko kwenye dawa za homoni, kwa hivyo matokeo haya yanaweza yasiwe thabiti.",
+    "doctorsTitle": "MADAKTARI WA WANAWAKE WANAOPENDEKEZWA",
+    "doctorsBody": "Mawasiliano ya madaktari bingwa wa wanawake na vituo vya rufaa vitapatikana hivi karibuni.",
+    "downloaded": "Imepakuliwa",
+    "download": "Pakua PDF",
+    "print": "Chapisha Muhtasari",
+    "flagged": "{{count}} kati ya vigezo 3 vya Rotterdam vimeonekana.",
+    "patient": "Mgonjwa"
   }
 }

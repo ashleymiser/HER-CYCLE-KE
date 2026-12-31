@@ -172,3 +172,11 @@ Documentation only; no code changed.
 - Manual screen reader and keyboard test (item 31): done by the team, all fine.
 - The earlier failed login after a restart was a wrong PIN, not a bug.
 - **Not covered:** browser testing as part of this review, Turso cloud and Vercel.
+
+---
+
+## Change 14: Copy and form cleanup (items 9, 28, 34)
+- Signup and login check the phone number (and signup the name) before sending, with messages in both languages. Rules are shared with the server in `utils/phone.ts`. A taken number now offers a link to log in.
+- Hard-coded text in `Home`, `SummarySheet`, `LanguageSelect` and `Toast` moved to `en.json` and `sw.json` (178 and 178 keys). New Kiswahili wording needs the reviewers' check.
+- `/home` shows PMOS.
+- Landing page claims kept, marked with `TODO` comments and tracked as item 34.

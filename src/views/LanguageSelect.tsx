@@ -1,6 +1,8 @@
 'use client'
 
 import { useRouter } from 'next/navigation'
+import en from '../i18n/en.json'
+import sw from '../i18n/sw.json'
 import { useLanguage } from '../context/LanguageContext'
 
 const OPTIONS = [
@@ -24,8 +26,8 @@ export default function LanguageSelect() {
           HerCycle Kenya
         </p>
         <h1 className="font-display text-3xl text-center text-plum mb-8">
-          Choose your language
-          <span className="block text-lg text-plum-light mt-1">Chagua lugha yako</span>
+          {en.languageSelect.title}
+          <span className="block text-lg text-plum-light mt-1">{sw.languageSelect.title}</span>
         </h1>
 
         <div className="flex flex-col gap-3">
@@ -43,7 +45,7 @@ export default function LanguageSelect() {
         </div>
 
         <p className="text-sm text-plum-light text-center mt-8">
-          You can switch anytime from the top of the screen.
+          {en.languageSelect.hint}
         </p>
       </div>
     </main>

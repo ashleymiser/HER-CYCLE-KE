@@ -8,6 +8,7 @@ import { useAuth } from '../context/AuthContext'
 import { useAssessment } from '../context/AssessmentContext'
 import Toast from '../components/Toast'
 import { SUPPORT_CONTACT } from '../config/support'
+import { normalizePhone } from '../utils/phone'
 import { api } from '../services/api'
 import { authErrorKey } from '../utils/authErrors'
 import styles from '../styles/scrapbook.module.css'
@@ -32,6 +33,11 @@ export default function Login() {
 
     if (!cleanContact || pin.length !== 6) {
       setError(t('login.validationError'))
+      return
+    }
+
+    if (!normalizePhone(cleanContact)) {
+      setError(t('login.invalidPhone'))
       return
     }
 
@@ -117,7 +123,7 @@ export default function Login() {
               id="hc-login-patient-contact"
               name="hc_custom_auth_field_tel"
               type="tel"
-              autoComplete="new-password"
+              autoComplete="tel"
               placeholder={t('login.contactPlaceholder')}
               value={contact}
               onChange={(e) => setContact(e.target.value)}

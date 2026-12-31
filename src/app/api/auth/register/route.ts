@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto'
 import { query } from '@/server/db'
 import { hashPin } from '@/server/pin'
+import { isValidName } from '@/utils/phone'
 import { isPinFormat, isWeakPin } from '@/utils/pin'
 import { clientIp, json, limit, normalizePhone, publicUser, readBody, route, withSession } from '@/server/http'
 
@@ -9,7 +10,7 @@ export const POST = route(async (req) => {
   const body = await readBody(req)
   const name = String(body.fullName || '').trim()
   const phone = normalizePhone(body.phoneNumber)
-  if (name.length < 2 || name.length > 100) return json({ error: 'Please enter your name.' }, 400)
+  if (!isValidName(name)) return json({ error: 'Please enter your name.' }, 400)
   if (!phone) return json({ error: 'Please enter a valid Kenyan phone number.' }, 400)
 
   const pin = String(body.pin || '')

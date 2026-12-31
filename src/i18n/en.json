@@ -1,7 +1,8 @@
 {
   "common": {
     "yes": "Yes",
-    "no": "No"
+    "no": "No",
+    "close": "Close"
   },
   "languageSelect": {
     "eyebrow": "HerCycle Kenya",
@@ -9,7 +10,8 @@
     "subtitle": "You can switch anytime from the top of the screen.",
     "english": "English",
     "swahili": "Kiswahili",
-    "continue": "Continue"
+    "continue": "Continue",
+    "hint": "You can switch anytime from the top of the screen."
   },
   "nav": {
     "back": "Back",
@@ -22,7 +24,11 @@
     "title": "Understand your cycle. Prepare for your doctor.",
     "body": "Answer a few questions about your cycle, symptoms, and health history. We'll calculate a personalised PMOS risk score and generate a summary you can bring to your gynaecologist.",
     "disclaimer": "This tool does not diagnose PMOS. It's a starting point for a conversation with your doctor.",
-    "cta": "Begin assessment"
+    "cta": "Begin assessment",
+    "greeting": "Welcome",
+    "logout": "Log out",
+    "previous": "Previous Screening",
+    "retake": "Retake Assessment"
   },
   "assessment": {
     "intro": {
@@ -223,7 +229,10 @@
     "pinLabel": "Create a 6-digit PIN",
     "confirmPinLabel": "Repeat your PIN",
     "weakPin": "Use 6 digits that are hard to guess.",
-    "pinMismatch": "The PINs do not match."
+    "pinMismatch": "The PINs do not match.",
+    "invalidName": "Enter your name (2 to 100 characters).",
+    "invalidPhone": "Enter a Kenyan phone number, such as 0712 345 678.",
+    "goToLogin": "Log in instead"
   },
   "login": {
     "back": "Back",
@@ -242,7 +251,8 @@
     "pinLabel": "6-digit PIN",
     "forgotPin": "Forgot your PIN?",
     "pinNotSet": "There is a problem with your account. Please contact us for help: {{contact}}",
-    "forgotPinHelp": "Contact us and we will send you instructions: {{contact}}"
+    "forgotPinHelp": "Contact us and we will send you instructions: {{contact}}",
+    "invalidPhone": "Enter a Kenyan phone number, such as 0712 345 678."
   },
   "a11y": {
     "assessment": "Health questionnaire"
@@ -254,5 +264,17 @@
     "home": "Go to the start",
     "notFoundTitle": "Page not found",
     "notFoundBody": "This page does not exist or has moved."
+  },
+  "sheet": {
+    "patientInfo": "PATIENT INFORMATION",
+    "evaluation": "Rotterdam Evaluation:",
+    "medication": "You're on hormonal medication, so these results may be less reliable.",
+    "doctorsTitle": "RECOMMENDED GYNECOLOGISTS",
+    "doctorsBody": "Verified gynecologist contacts and partner referral clinics will be available soon.",
+    "downloaded": "Downloaded",
+    "download": "Download PDF",
+    "print": "Print Summary",
+    "flagged": "{{count}} of 3 Rotterdam criteria flagged.",
+    "patient": "Patient"
   }
 }

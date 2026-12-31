@@ -9,7 +9,9 @@ const SYMPTOM_KEYS = ['periods', 'acne', 'weight', 'hair']
 const FEATURE_ITEMS = [
   { key: 'learn', icon: '📖' },
   { key: 'screen', icon: '✓' },
+  // TODO (high, fix.md item 34): partner pharmacy discounts do not exist yet. Settle with Ashley and Lorraine.
   { key: 'pharmacy', icon: '💊' },
+  // TODO (high, fix.md item 34): guardian feature does not exist yet. Settle with Ashley and Lorraine.
   { key: 'guardian', icon: '👪' },
 ]
 
@@ -61,6 +63,7 @@ export default function Landing() {
             <p className={styles.cardBody}>{t('landing.pmosCard.body')}</p>
 
             <div className={styles.statCallout}>
+              {/* TODO (high, fix.md item 34): 9.8% has no cited source. Settle with Ashley and Lorraine. */}
               <span className={styles.statNum}>{t('landing.pmosCard.statNum')}</span>
               <span className={styles.statLabel}>{t('landing.pmosCard.statLabel')}</span>
             </div>
@@ -94,6 +97,7 @@ export default function Landing() {
       </section>
 
       <section className={styles.quoteStrip}>
+        {/* TODO (high, fix.md item 34): claim that no comparable resource exists, and mentions guardians. Settle with Ashley and Lorraine. */}
         <div className={styles.receipt}>{t('landing.quote')}</div>
       </section>
 

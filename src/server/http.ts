@@ -1,4 +1,5 @@
 import jwt from 'jsonwebtoken'
+export { normalizePhone } from '@/utils/phone'
 import { query, toAssessment } from './db'
 
 export const json = (body: unknown, status = 200) =>
@@ -78,12 +79,6 @@ export async function limit(key: string, max: number) {
 }
 
 export const clientIp = (req: Request) => req.headers.get('x-forwarded-for')?.split(',')[0].trim() || 'unknown'
-
-export function normalizePhone(raw: unknown) {
-  const p = String(raw || '').replace(/[\s\-().]/g, '').replace(/^\+/, '')
-  const m = /^(?:254|0)?([17]\d{8})$/.exec(p)
-  return m ? `+254${m[1]}` : null
-}
 
 export const publicUser = (r: any) => ({
   id: r.id,
