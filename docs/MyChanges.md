@@ -180,3 +180,8 @@ Documentation only; no code changed.
 - Hard-coded text in `Home`, `SummarySheet`, `LanguageSelect` and `Toast` moved to `en.json` and `sw.json` (178 and 178 keys). New Kiswahili wording needs the reviewers' check.
 - `/home` shows PMOS.
 - Landing page claims kept, marked with `TODO` comments and tracked as item 34.
+
+---
+
+## Change 15: Automated tests and CI (items 11, 35)
+Vitest 5 with 26 tests in `tests/`: scoring, phone, name and PIN rules, matching translation keys, and register, login, logout and lockout against a throwaway local database. `.github/workflows/ci.yml` runs lint, tests and build. Scoring tests record current behaviour, not clinically approved behaviour.

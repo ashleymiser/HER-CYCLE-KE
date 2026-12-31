@@ -302,6 +302,15 @@ The text stays on the page for now. Each spot in `src/views/Landing.tsx` has a `
 
 ---
 
+## Tests
+
+### 35. Automated tests and CI (P2)
+- [x] Tests for scoring, form rules, translation keys, and accounts and sessions; CI workflow
+- [ ] Update the scoring tests after clinical review (items 13 and 14): two of them record known issues
+- [ ] Browser tests for signup, questionnaire and results
+
+---
+
 ## Suggested order of work
 1. Done or mostly done: items 2, 5, 12, 15-17, 19-25, 27, 30, 31 and the Next.js move with PIN login
 2. Start the clinical review now (items 7, 13, 14), since it depends on other people

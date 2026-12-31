@@ -39,10 +39,11 @@ Never commit `.env.local`.
 | `npm run dev` | Development server on port 5173 |
 | `npm run build` | Production build and type check |
 | `npm start` | Serve the production build |
+| `npm test` | Run the tests (Vitest) |
 | `npm run lint` | Lint with oxlint |
 | `npm run db:migrate` | Create or upgrade the database tables |
 
-There are no automated tests yet.
+Tests live in `tests/` and need Node 22.12 or later. CI runs lint, tests and build on every push.
 
 ## Project layout
 
